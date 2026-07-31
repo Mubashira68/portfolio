@@ -317,7 +317,9 @@ function Portfolio() {
                     </li>
                   ))}
                 </ul>
+                </div>
               </article>
+
             ))}
           </div>
         </div>
