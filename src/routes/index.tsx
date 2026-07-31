@@ -94,6 +94,7 @@ const projects = [
   {
     name: "Pet Mania",
     tag: "Final Year Project",
+    image: petManiaImg,
     description:
       "A pet marketplace and sitter-booking app with live chat, built on Firebase Auth, Realtime Database and Cloud Storage.",
     stack: ["Kotlin", "Firebase", "Realtime DB"],
@@ -101,11 +102,13 @@ const projects = [
   {
     name: "Quiz App",
     tag: "Personal",
+    image: quizImg,
     description:
       "A Java quiz app with Firebase-hosted question sets, so content updates ship without a new app release.",
     stack: ["Java", "Firebase"],
   },
 ];
+
 
 const education = [
   {
