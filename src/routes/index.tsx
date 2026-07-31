@@ -1,4 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
+import heroImg from "@/assets/hero.jpg";
+import petManiaImg from "@/assets/project-petmania.jpg";
+import quizImg from "@/assets/project-quiz.jpg";
+
 import {
   Mail,
   Phone,
