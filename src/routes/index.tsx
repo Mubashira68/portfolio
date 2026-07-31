@@ -1,4 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
+import heroImg from "@/assets/hero.jpg";
+import petManiaImg from "@/assets/project-petmania.jpg";
+import quizImg from "@/assets/project-quiz.jpg";
+
 import {
   Mail,
   Phone,
@@ -94,6 +98,7 @@ const projects = [
   {
     name: "Pet Mania",
     tag: "Final Year Project",
+    image: petManiaImg,
     description:
       "A pet marketplace and sitter-booking app with live chat, built on Firebase Auth, Realtime Database and Cloud Storage.",
     stack: ["Kotlin", "Firebase", "Realtime DB"],
@@ -101,11 +106,13 @@ const projects = [
   {
     name: "Quiz App",
     tag: "Personal",
+    image: quizImg,
     description:
       "A Java quiz app with Firebase-hosted question sets, so content updates ship without a new app release.",
     stack: ["Java", "Firebase"],
   },
 ];
+
 
 const education = [
   {
@@ -124,60 +131,90 @@ function Portfolio() {
   return (
     <main className="min-h-screen">
       {/* Hero */}
-      <section className="hero-bg border-b border-border">
-        <div className="mx-auto w-full max-w-5xl px-6 py-24 md:py-32">
-          <p className="font-mono text-xs uppercase tracking-[0.3em] text-primary">
-            Karachi, Pakistan
-          </p>
-          <h1 className="mt-6 text-5xl font-bold leading-[1.05] md:text-7xl">
-            <span className="text-gradient">Mubashira</span>
-          </h1>
-          <p className="mt-4 text-xl text-muted-foreground md:text-2xl">
-            Native Android Developer
-          </p>
-          <p className="mt-8 max-w-2xl text-base leading-relaxed text-muted-foreground">
-            Two years building production Android apps at Sybrid with Kotlin, Java and Jetpack
-            Compose. I work in MVVM, handle data offline, and spend a lot of time hunting crashes
-            so apps stay stable. I've also shipped a cross-platform app on my own — Flutter front
-            end, .NET backend, all the way to deployment.
-          </p>
+      <section className="hero-bg relative overflow-hidden border-b border-border">
+        <div className="mx-auto grid w-full max-w-6xl items-center gap-14 px-6 py-24 md:py-32 lg:grid-cols-[1.05fr_1fr]">
+          <div>
+            <p className="font-mono text-xs uppercase tracking-[0.3em] text-primary">
+              Karachi, Pakistan
+            </p>
+            <h1 className="mt-6 text-5xl font-bold leading-[1.05] md:text-7xl">
+              <span className="text-gradient">Mubashira</span>
+            </h1>
+            <p className="mt-4 text-xl text-accent md:text-2xl">Native Android Developer</p>
+            <p className="mt-8 max-w-xl text-base leading-relaxed text-muted-foreground">
+              Two years building production Android apps at Sybrid with Kotlin, Java and Jetpack
+              Compose. I work in MVVM, handle data offline, and spend a lot of time hunting crashes
+              so apps stay stable. I've also shipped a cross-platform app on my own — Flutter front
+              end, .NET backend, all the way to deployment.
+            </p>
 
-          <div className="mt-10 flex flex-wrap gap-3">
-            <a
-              href="mailto:mubashira.0967@gmail.com"
-              className="inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-medium text-primary-foreground shadow-soft transition-opacity hover:opacity-90"
-            >
-              <Mail className="h-4 w-4" />
-              Get in touch
-            </a>
-            <a
-              href="tel:+923111069850"
-              className="inline-flex items-center gap-2 rounded-lg border border-border bg-surface px-5 py-3 text-sm font-medium transition-colors hover:border-primary"
-            >
-              <Phone className="h-4 w-4" />
-              +92 311 1069850
-            </a>
+            <div className="mt-10 flex flex-wrap gap-3">
+              <a
+                href="mailto:mubashira.0967@gmail.com"
+                className="inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-medium text-primary-foreground shadow-soft transition-opacity hover:opacity-90"
+              >
+                <Mail className="h-4 w-4" />
+                Get in touch
+              </a>
+              <a
+                href="tel:+923111069850"
+                className="inline-flex items-center gap-2 rounded-lg border border-border bg-surface px-5 py-3 text-sm font-medium transition-colors hover:border-primary"
+              >
+                <Phone className="h-4 w-4" />
+                +92 311 1069850
+              </a>
+            </div>
+
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 font-mono text-xs text-muted-foreground">
+              <span className="inline-flex items-center gap-2">
+                <MapPin className="h-3.5 w-3.5" /> Karachi, Pakistan
+              </span>
+              <a
+                href="https://github.com/"
+                className="inline-flex items-center gap-2 transition-colors hover:text-primary"
+              >
+                <Github className="h-3.5 w-3.5" /> GitHub
+              </a>
+              <a
+                href="https://linkedin.com/"
+                className="inline-flex items-center gap-2 transition-colors hover:text-primary"
+              >
+                <Linkedin className="h-3.5 w-3.5" /> LinkedIn
+              </a>
+            </div>
           </div>
 
-          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 font-mono text-xs text-muted-foreground">
-            <span className="inline-flex items-center gap-2">
-              <MapPin className="h-3.5 w-3.5" /> Karachi, Pakistan
-            </span>
-            <a
-              href="https://github.com/"
-              className="inline-flex items-center gap-2 transition-colors hover:text-primary"
-            >
-              <Github className="h-3.5 w-3.5" /> GitHub
-            </a>
-            <a
-              href="https://linkedin.com/"
-              className="inline-flex items-center gap-2 transition-colors hover:text-primary"
-            >
-              <Linkedin className="h-3.5 w-3.5" /> LinkedIn
-            </a>
+          <div className="relative">
+            <div className="overflow-hidden rounded-2xl border border-border shadow-soft">
+              <img
+                src={heroImg}
+                alt="Glowing glass smartphone screens displaying Android code"
+                width={1280}
+                height={960}
+                className="h-full w-full object-cover"
+              />
+            </div>
+            <div className="mt-4 grid grid-cols-3 gap-3">
+              {[
+                { value: "2+", label: "Years" },
+                { value: "95%", label: "Fewer crashes" },
+                { value: "Kotlin", label: "First language" },
+              ].map((stat) => (
+                <div
+                  key={stat.label}
+                  className="rounded-xl border border-border bg-card px-4 py-3 text-center"
+                >
+                  <p className="font-display text-lg font-bold text-primary">{stat.value}</p>
+                  <p className="mt-0.5 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+                    {stat.label}
+                  </p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
+
 
       {/* Skills */}
       <section className="border-b border-border">
@@ -248,13 +285,25 @@ function Portfolio() {
             {projects.map((project) => (
               <article
                 key={project.name}
-                className="group rounded-xl border border-border bg-card p-7 transition-colors hover:border-primary/50"
+                className="group overflow-hidden rounded-xl border border-border bg-card transition-colors hover:border-primary/50"
               >
+                <div className="aspect-[3/2] overflow-hidden border-b border-border">
+                  <img
+                    src={project.image}
+                    alt={`${project.name} app concept artwork`}
+                    loading="lazy"
+                    width={960}
+                    height={640}
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
+                <div className="p-7">
                 <div className="flex items-start justify-between gap-4">
                   <h3 className="text-xl font-semibold">{project.name}</h3>
                   <ArrowUpRight className="h-4 w-4 shrink-0 text-muted-foreground transition-colors group-hover:text-primary" />
                 </div>
                 <p className="mt-1 font-mono text-xs text-accent">{project.tag}</p>
+
                 <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
                   {project.description}
                 </p>
@@ -268,7 +317,9 @@ function Portfolio() {
                     </li>
                   ))}
                 </ul>
+                </div>
               </article>
+
             ))}
           </div>
         </div>
