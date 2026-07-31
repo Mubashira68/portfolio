@@ -5,363 +5,301 @@ import quizImg from "@/assets/project-quiz.jpg";
 
 import {
   Mail,
-  Phone,
-  MapPin,
   Github,
   Linkedin,
   ArrowUpRight,
-  Smartphone,
-  Database,
-  Cloud,
-  Wrench,
+  Sparkles,
+  Bug,
+  WifiOff,
+  Layers,
+  Brain,
+  Compass,
 } from "lucide-react";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Mubashira — Native Android Developer" },
+      { title: "Mubashira — Android Developer Who Loves Fixing Hard Things" },
       {
         name: "description",
         content:
-          "Android developer in Karachi building Kotlin & Jetpack Compose apps with MVVM, Room and Firebase. 2 years at Sybrid, plus Flutter and .NET work.",
+          "I'm Mubashira, an Android developer in Karachi. I care about apps that stay fast, work offline and don't crash. Here's how I think, what I build and what I'm learning next.",
       },
-      { property: "og:title", content: "Mubashira — Native Android Developer" },
+      {
+        property: "og:title",
+        content: "Mubashira — Android Developer Who Loves Fixing Hard Things",
+      },
       {
         property: "og:description",
         content:
-          "Kotlin, Jetpack Compose, MVVM and offline-first Android apps. Portfolio, experience and projects.",
+          "Kotlin & Jetpack Compose developer in Karachi. A portfolio about how I work, not a list of job duties.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Portfolio,
 });
 
-const skills = [
+const beliefs = [
   {
-    icon: Smartphone,
-    title: "Android",
-    items: ["Kotlin", "Java", "Jetpack Compose", "Android SDK", "MVVM", "Coroutines"],
+    icon: Bug,
+    title: "A crash is a broken promise",
+    body: "My favourite kind of work is the unglamorous kind: chasing a memory leak through thread dumps until the crash graph flatlines. Reliability is a feature users feel even when they can't name it.",
   },
   {
-    icon: Database,
-    title: "Data & State",
-    items: ["Room Database", "LiveData", "ViewModel", "Retrofit", "Offline-first sync"],
+    icon: WifiOff,
+    title: "Build for the weakest signal",
+    body: "Most of the people using our apps are on a patchy connection in a moving rickshaw. I design the data layer offline-first so the app never blames the user for their network.",
   },
   {
-    icon: Cloud,
-    title: "APIs & Backend",
-    items: ["RESTful APIs", "Firebase Auth", "Realtime DB", "Cloud Messaging", ".NET Web API"],
-  },
-  {
-    icon: Wrench,
-    title: "Tools & Practice",
-    items: ["Android Studio", "Git / GitHub", "CI/CD", "Agile / Scrum", "Crashlytics", "Flutter"],
-  },
-];
-
-const experience = [
-  {
-    role: "Android Developer",
-    company: "Sybrid (A Lakson Group Company)",
-    period: "Jul 2024 — Present",
-    place: "Karachi, Pakistan",
-    points: [
-      "Diagnosed and resolved critical memory leaks and legacy bugs using Firebase Crashlytics and manual thread analysis — cut crash reports by 95% across core user flows.",
-      "Rebuilt key screens in Jetpack Compose to replace older View-based layouts, smoothing out UI lag flagged in user feedback.",
-      "Designed an offline-first data layer with Room DB and Coroutines so the app stays usable and syncs reliably on weak connections.",
-      "Integrated Firebase Authentication and Cloud Messaging for login flows and re-engagement notifications.",
-      "Own end-to-end delivery of assigned features — from technical requirements through code review to production release.",
-    ],
-  },
-  {
-    role: "Part-Time Mobile Developer",
-    company: "Freelance",
-    period: "Feb 2026 — Present",
-    place: "Remote",
-    points: [
-      "Building a cross-platform app end-to-end — Flutter UI, .NET backend API and server deployment — currently in pre-launch testing ahead of Google Play submission.",
-      "Set up a Git-triggered CI/CD pipeline that automates production deployment on every push.",
-    ],
-  },
-  {
-    role: "WordPress Developer",
-    company: "ICTNED",
-    period: "Jun 2022 — Mar 2023",
-    place: "Karachi, Pakistan",
-    points: [
-      "Delivered custom WordPress websites for multiple clients, building early skills in requirements-gathering and client communication that carried over into mobile development.",
-    ],
+    icon: Layers,
+    title: "Simple screens are the hard ones",
+    body: "I'd rather delete a layer than add one. Compose gave me the vocabulary to make screens that are readable in code and calm on the eye.",
   },
 ];
 
 const projects = [
   {
+    img: petManiaImg,
     name: "Pet Mania",
-    tag: "Final Year Project",
-    image: petManiaImg,
-    description:
-      "A pet marketplace and sitter-booking app with live chat, built on Firebase Auth, Realtime Database and Cloud Storage.",
-    stack: ["Kotlin", "Firebase", "Realtime DB"],
+    tag: "Personal project",
+    story:
+      "I wanted a place where people could find, adopt and care for pets without a dozen WhatsApp groups. It taught me realtime data the hard way — auth, live listings and image uploads all talking to each other without stepping on toes.",
+    stack: ["Kotlin", "Firebase Auth", "Realtime DB", "MVVM"],
   },
   {
+    img: quizImg,
     name: "Quiz App",
-    tag: "Personal",
-    image: quizImg,
-    description:
-      "A Java quiz app with Firebase-hosted question sets, so content updates ship without a new app release.",
-    stack: ["Java", "Firebase"],
+    tag: "Where it started",
+    story:
+      "My first real app. Timed rounds, score tracking, a stubborn state bug that took me a weekend. Nothing fancy — but it's the project that convinced me I actually liked building things for a screen in someone's hand.",
+    stack: ["Java", "Android SDK", "SQLite"],
   },
 ];
 
-
-const education = [
+const nowNext = [
   {
-    degree: "MS in Artificial Intelligence",
-    school: "Bahria University Karachi",
-    period: "Expected start Sep 2026",
+    icon: Sparkles,
+    label: "Right now",
+    text: "Shipping Compose rewrites of legacy screens at Sybrid, and taking freelance mobile work on the side.",
   },
   {
-    degree: "BS in Information Technology",
-    school: "Bahria University Karachi",
-    period: "2021 — 2024",
+    icon: Brain,
+    label: "Learning",
+    text: "Starting an MS in Artificial Intelligence — I want to bring on-device intelligence into the apps I build.",
+  },
+  {
+    icon: Compass,
+    label: "Looking for",
+    text: "Product teams who care about craft, and problems where performance and offline reliability actually matter.",
   },
 ];
 
 function Portfolio() {
   return (
-    <main className="min-h-screen">
+    <main className="min-h-screen bg-background text-foreground">
       {/* Hero */}
-      <section className="hero-bg relative overflow-hidden border-b border-border">
-        <div className="mx-auto grid w-full max-w-6xl items-center gap-14 px-6 py-24 md:py-32 lg:grid-cols-[1.05fr_1fr]">
+      <section className="relative overflow-hidden">
+        <div
+          className="pointer-events-none absolute -top-40 -right-32 h-96 w-96 rounded-full opacity-25 blur-3xl"
+          style={{ background: "var(--glow)" }}
+          aria-hidden
+        />
+        <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 py-20 md:grid-cols-[1.15fr_1fr] md:py-28">
           <div>
-            <p className="font-mono text-xs uppercase tracking-[0.3em] text-primary">
-              Karachi, Pakistan
+            <p className="font-mono text-xs uppercase tracking-[0.25em] text-primary">
+              Karachi · Android
             </p>
-            <h1 className="mt-6 text-5xl font-bold leading-[1.05] md:text-7xl">
-              <span className="text-gradient">Mubashira</span>
-            </h1>
-            <p className="mt-4 text-xl text-accent md:text-2xl">Native Android Developer</p>
-            <p className="mt-8 max-w-xl text-base leading-relaxed text-muted-foreground">
-              Two years building production Android apps at Sybrid with Kotlin, Java and Jetpack
-              Compose. I work in MVVM, handle data offline, and spend a lot of time hunting crashes
-              so apps stay stable. I've also shipped a cross-platform app on my own — Flutter front
-              end, .NET backend, all the way to deployment.
-            </p>
-
-            <div className="mt-10 flex flex-wrap gap-3">
-              <a
-                href="mailto:mubashira.0967@gmail.com"
-                className="inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-medium text-primary-foreground shadow-soft transition-opacity hover:opacity-90"
-              >
-                <Mail className="h-4 w-4" />
-                Get in touch
-              </a>
-              <a
-                href="tel:+923111069850"
-                className="inline-flex items-center gap-2 rounded-lg border border-border bg-surface px-5 py-3 text-sm font-medium transition-colors hover:border-primary"
-              >
-                <Phone className="h-4 w-4" />
-                +92 311 1069850
-              </a>
-            </div>
-
-            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 font-mono text-xs text-muted-foreground">
-              <span className="inline-flex items-center gap-2">
-                <MapPin className="h-3.5 w-3.5" /> Karachi, Pakistan
+            <h1 className="mt-5 font-display text-4xl leading-[1.05] tracking-tight sm:text-5xl md:text-6xl">
+              Hi, I'm Mubashira.
+              <span className="block text-muted-foreground">
+                I make Android apps that
+                <span className="text-primary"> behave themselves.</span>
               </span>
+            </h1>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
+              I got into development because I liked the moment something
+              finally works. These days that means Kotlin and Jetpack Compose —
+              usually pointed at the messy parts: crashes nobody could
+              reproduce, screens that stutter, data that has to survive a dead
+              connection.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
               <a
-                href="https://github.com/"
-                className="inline-flex items-center gap-2 transition-colors hover:text-primary"
+                href="#work"
+                className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground transition-transform hover:scale-[1.03]"
               >
-                <Github className="h-3.5 w-3.5" /> GitHub
+                See what I've built <ArrowUpRight className="h-4 w-4" />
               </a>
               <a
-                href="https://linkedin.com/"
-                className="inline-flex items-center gap-2 transition-colors hover:text-primary"
+                href="mailto:mubashiraakram2020@gmail.com"
+                className="inline-flex items-center gap-2 rounded-full border border-border px-6 py-3 text-sm font-medium transition-colors hover:border-primary hover:text-primary"
               >
-                <Linkedin className="h-3.5 w-3.5" /> LinkedIn
+                <Mail className="h-4 w-4" /> Say hello
               </a>
             </div>
           </div>
 
           <div className="relative">
-            <div className="overflow-hidden rounded-2xl border border-border shadow-soft">
+            <div className="overflow-hidden rounded-2xl border border-border">
               <img
                 src={heroImg}
-                alt="Glowing glass smartphone screens displaying Android code"
-                width={1280}
-                height={960}
+                alt="Abstract render of Android app screens glowing in the dark"
                 className="h-full w-full object-cover"
+                loading="eager"
               />
             </div>
-            <div className="mt-4 grid grid-cols-3 gap-3">
-              {[
-                { value: "2+", label: "Years" },
-                { value: "95%", label: "Fewer crashes" },
-                { value: "Kotlin", label: "First language" },
-              ].map((stat) => (
-                <div
-                  key={stat.label}
-                  className="rounded-xl border border-border bg-card px-4 py-3 text-center"
-                >
-                  <p className="font-display text-lg font-bold text-primary">{stat.value}</p>
-                  <p className="mt-0.5 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
-                    {stat.label}
-                  </p>
-                </div>
-              ))}
+            <div className="absolute -bottom-6 -left-4 rounded-xl border border-border bg-card/90 px-5 py-4 backdrop-blur">
+              <p className="font-display text-2xl text-primary">95%</p>
+              <p className="text-xs text-muted-foreground">
+                fewer crash reports after one deep clean-up
+              </p>
             </div>
           </div>
         </div>
       </section>
 
-
-      {/* Skills */}
-      <section className="border-b border-border">
-        <div className="mx-auto w-full max-w-5xl px-6 py-20">
-          <h2 className="font-mono text-xs uppercase tracking-[0.3em] text-primary">Core skills</h2>
-          <div className="mt-10 grid gap-4 sm:grid-cols-2">
-            {skills.map((group) => (
-              <div
-                key={group.title}
-                className="rounded-xl border border-border bg-card p-6 transition-colors hover:border-primary/50"
-              >
-                <div className="flex items-center gap-3">
-                  <group.icon className="h-5 w-5 text-primary" />
-                  <h3 className="text-lg font-semibold">{group.title}</h3>
-                </div>
-                <ul className="mt-4 flex flex-wrap gap-2">
-                  {group.items.map((item) => (
-                    <li
-                      key={item}
-                      className="rounded-md bg-secondary px-2.5 py-1 font-mono text-xs text-muted-foreground"
-                    >
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Experience */}
-      <section className="border-b border-border">
-        <div className="mx-auto w-full max-w-5xl px-6 py-20">
-          <h2 className="font-mono text-xs uppercase tracking-[0.3em] text-primary">Experience</h2>
-          <div className="mt-10 space-y-12">
-            {experience.map((job) => (
-              <div key={job.role + job.company} className="grid gap-6 md:grid-cols-[200px_1fr]">
-                <div>
-                  <p className="font-mono text-xs text-primary">{job.period}</p>
-                  <p className="mt-1 font-mono text-xs text-muted-foreground">{job.place}</p>
-                </div>
-                <div>
-                  <h3 className="text-xl font-semibold">{job.role}</h3>
-                  <p className="mt-1 text-sm text-muted-foreground">{job.company}</p>
-                  <ul className="mt-4 space-y-3">
-                    {job.points.map((point) => (
-                      <li
-                        key={point}
-                        className="relative pl-5 text-sm leading-relaxed text-muted-foreground before:absolute before:left-0 before:top-2.5 before:h-1 before:w-1 before:rounded-full before:bg-primary"
-                      >
-                        {point}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Projects */}
-      <section className="border-b border-border">
-        <div className="mx-auto w-full max-w-5xl px-6 py-20">
-          <h2 className="font-mono text-xs uppercase tracking-[0.3em] text-primary">Projects</h2>
-          <div className="mt-10 grid gap-4 md:grid-cols-2">
-            {projects.map((project) => (
+      {/* Beliefs */}
+      <section className="border-t border-border/60 bg-surface/40">
+        <div className="mx-auto max-w-6xl px-6 py-20">
+          <h2 className="font-display text-3xl tracking-tight sm:text-4xl">
+            How I think about the work
+          </h2>
+          <p className="mt-3 max-w-2xl text-muted-foreground">
+            Three things I keep coming back to, whatever the codebase.
+          </p>
+          <div className="mt-12 grid gap-6 md:grid-cols-3">
+            {beliefs.map((b) => (
               <article
-                key={project.name}
-                className="group overflow-hidden rounded-xl border border-border bg-card transition-colors hover:border-primary/50"
+                key={b.title}
+                className="rounded-2xl border border-border bg-card p-7 transition-colors hover:border-primary/50"
               >
-                <div className="aspect-[3/2] overflow-hidden border-b border-border">
-                  <img
-                    src={project.image}
-                    alt={`${project.name} app concept artwork`}
-                    loading="lazy"
-                    width={960}
-                    height={640}
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                </div>
-                <div className="p-7">
-                <div className="flex items-start justify-between gap-4">
-                  <h3 className="text-xl font-semibold">{project.name}</h3>
-                  <ArrowUpRight className="h-4 w-4 shrink-0 text-muted-foreground transition-colors group-hover:text-primary" />
-                </div>
-                <p className="mt-1 font-mono text-xs text-accent">{project.tag}</p>
-
-                <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-                  {project.description}
+                <b.icon className="h-6 w-6 text-primary" />
+                <h3 className="mt-5 font-display text-xl">{b.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                  {b.body}
                 </p>
-                <ul className="mt-5 flex flex-wrap gap-2">
-                  {project.stack.map((tech) => (
-                    <li
-                      key={tech}
-                      className="rounded-md bg-secondary px-2.5 py-1 font-mono text-xs text-muted-foreground"
-                    >
-                      {tech}
-                    </li>
-                  ))}
-                </ul>
-                </div>
               </article>
-
             ))}
           </div>
         </div>
       </section>
 
-      {/* Education + contact */}
-      <section>
-        <div className="mx-auto w-full max-w-5xl px-6 py-20">
-          <h2 className="font-mono text-xs uppercase tracking-[0.3em] text-primary">Education</h2>
-          <div className="mt-10 space-y-6">
-            {education.map((item) => (
+      {/* Work */}
+      <section id="work" className="mx-auto max-w-6xl px-6 py-20">
+        <h2 className="font-display text-3xl tracking-tight sm:text-4xl">
+          Things I've made
+        </h2>
+        <p className="mt-3 max-w-2xl text-muted-foreground">
+          Fewer screenshots, more of the reason each one exists.
+        </p>
+        <div className="mt-12 space-y-8">
+          {projects.map((p, i) => (
+            <article
+              key={p.name}
+              className="group grid gap-8 overflow-hidden rounded-2xl border border-border bg-card md:grid-cols-2"
+            >
               <div
-                key={item.degree}
-                className="flex flex-col gap-1 border-b border-border pb-6 md:flex-row md:items-baseline md:justify-between"
+                className={`overflow-hidden ${i % 2 ? "md:order-2" : ""}`}
               >
-                <div>
-                  <h3 className="text-lg font-semibold">{item.degree}</h3>
-                  <p className="mt-1 text-sm text-muted-foreground">{item.school}</p>
+                <img
+                  src={p.img}
+                  alt={`${p.name} app concept artwork`}
+                  className="h-64 w-full object-cover transition-transform duration-500 group-hover:scale-105 md:h-full"
+                  loading="lazy"
+                />
+              </div>
+              <div className="p-8">
+                <p className="font-mono text-xs uppercase tracking-[0.2em] text-accent">
+                  {p.tag}
+                </p>
+                <h3 className="mt-3 font-display text-2xl">{p.name}</h3>
+                <p className="mt-4 leading-relaxed text-muted-foreground">
+                  {p.story}
+                </p>
+                <ul className="mt-6 flex flex-wrap gap-2">
+                  {p.stack.map((s) => (
+                    <li
+                      key={s}
+                      className="rounded-full border border-border px-3 py-1 font-mono text-xs text-muted-foreground"
+                    >
+                      {s}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* Now / next */}
+      <section className="border-y border-border/60 bg-surface/40">
+        <div className="mx-auto max-w-6xl px-6 py-20">
+          <h2 className="font-display text-3xl tracking-tight sm:text-4xl">
+            Where I'm at
+          </h2>
+          <div className="mt-10 grid gap-6 md:grid-cols-3">
+            {nowNext.map((n) => (
+              <div key={n.label} className="rounded-2xl border border-border bg-card p-7">
+                <div className="flex items-center gap-2 text-primary">
+                  <n.icon className="h-4 w-4" />
+                  <span className="font-mono text-xs uppercase tracking-[0.2em]">
+                    {n.label}
+                  </span>
                 </div>
-                <p className="font-mono text-xs text-muted-foreground">{item.period}</p>
+                <p className="mt-4 leading-relaxed text-muted-foreground">
+                  {n.text}
+                </p>
               </div>
             ))}
           </div>
-
-          <div className="mt-20 rounded-xl border border-border bg-card p-10 text-center shadow-soft">
-            <h2 className="text-2xl font-semibold md:text-3xl">Let's build something stable</h2>
-            <p className="mx-auto mt-3 max-w-md text-sm text-muted-foreground">
-              Open to Android roles and freelance mobile work.
-            </p>
-            <a
-              href="mailto:mubashira.0967@gmail.com"
-              className="mt-7 inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
-            >
-              <Mail className="h-4 w-4" />
-              mubashira.0967@gmail.com
-            </a>
-          </div>
-
-          <p className="mt-12 text-center font-mono text-xs text-muted-foreground">
-            © {new Date().getFullYear()} Mubashira
+          <p className="mt-10 max-w-3xl text-sm leading-relaxed text-muted-foreground">
+            The short version of the résumé: two years building Android at
+            Sybrid, a BS in Information Technology, and a handful of freelance
+            apps and websites along the way. The long version is a PDF — happy
+            to send it if that's what you need.
           </p>
         </div>
+      </section>
+
+      {/* Contact */}
+      <section className="mx-auto max-w-3xl px-6 py-24 text-center">
+        <h2 className="font-display text-3xl tracking-tight sm:text-4xl">
+          Want to build something together?
+        </h2>
+        <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
+          I like hearing about odd problems as much as tidy ones. Drop me a line
+          and tell me what you're working on.
+        </p>
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <a
+            href="mailto:mubashiraakram2020@gmail.com"
+            className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground transition-transform hover:scale-[1.03]"
+          >
+            <Mail className="h-4 w-4" /> mubashiraakram2020@gmail.com
+          </a>
+          <a
+            href="https://github.com/"
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-2 rounded-full border border-border px-5 py-3 text-sm transition-colors hover:border-primary hover:text-primary"
+          >
+            <Github className="h-4 w-4" /> GitHub
+          </a>
+          <a
+            href="https://www.linkedin.com/"
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-2 rounded-full border border-border px-5 py-3 text-sm transition-colors hover:border-primary hover:text-primary"
+          >
+            <Linkedin className="h-4 w-4" /> LinkedIn
+          </a>
+        </div>
+        <p className="mt-14 font-mono text-xs text-muted-foreground">
+          Mubashira · Android Developer · Karachi, Pakistan
+        </p>
       </section>
     </main>
   );
