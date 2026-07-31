@@ -285,13 +285,25 @@ function Portfolio() {
             {projects.map((project) => (
               <article
                 key={project.name}
-                className="group rounded-xl border border-border bg-card p-7 transition-colors hover:border-primary/50"
+                className="group overflow-hidden rounded-xl border border-border bg-card transition-colors hover:border-primary/50"
               >
+                <div className="aspect-[3/2] overflow-hidden border-b border-border">
+                  <img
+                    src={project.image}
+                    alt={`${project.name} app concept artwork`}
+                    loading="lazy"
+                    width={960}
+                    height={640}
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
+                <div className="p-7">
                 <div className="flex items-start justify-between gap-4">
                   <h3 className="text-xl font-semibold">{project.name}</h3>
                   <ArrowUpRight className="h-4 w-4 shrink-0 text-muted-foreground transition-colors group-hover:text-primary" />
                 </div>
                 <p className="mt-1 font-mono text-xs text-accent">{project.tag}</p>
+
                 <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
                   {project.description}
                 </p>
