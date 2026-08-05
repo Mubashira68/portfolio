@@ -96,6 +96,25 @@ const nowNext = [
   },
 ];
 
+const skills = [
+  {
+    category: "Android & UI",
+    items: ["Kotlin", "Jetpack Compose", "XML Layouts", "Material Design 3"],
+  },
+  {
+    category: "Architecture & State",
+    items: ["MVVM", "Clean Architecture", "Coroutines", "Flow", "LiveData"],
+  },
+  {
+    category: "Data & Backend",
+    items: ["Room", "SQLite", "Firebase", "REST APIs", "Retrofit"],
+  },
+  {
+    category: "Tools & Craft",
+    items: ["Git", "Android Studio", "Performance Profiling", "Crashlytics"],
+  },
+];
+
 function Portfolio() {
   return (
     <main className="min-h-screen bg-background text-foreground">
