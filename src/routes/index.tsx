@@ -205,6 +205,36 @@ function Portfolio() {
         </div>
       </section>
 
+      {/* Skills */}
+      <section className="mx-auto max-w-6xl px-6 py-20">
+        <h2 className="font-display text-3xl tracking-tight sm:text-4xl">
+          What I play with
+        </h2>
+        <p className="mt-3 max-w-2xl text-muted-foreground">
+          The stack I reach for when I'm turning an idea into something that fits in a pocket.
+        </p>
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {skills.map((group) => (
+            <article
+              key={group.category}
+              className="rounded-2xl border border-border bg-card p-7 transition-colors hover:border-primary/50"
+            >
+              <h3 className="font-display text-lg">{group.category}</h3>
+              <ul className="mt-5 flex flex-wrap gap-2">
+                {group.items.map((item) => (
+                  <li
+                    key={item}
+                    className="rounded-full border border-border bg-background px-3 py-1 font-mono text-xs text-muted-foreground"
+                  >
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
+      </section>
+
       {/* Work */}
       <section id="work" className="mx-auto max-w-6xl px-6 py-20">
         <h2 className="font-display text-3xl tracking-tight sm:text-4xl">
