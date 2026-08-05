@@ -275,10 +275,10 @@ function Portfolio() {
         </p>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           <a
-            href="mailto:mubashiraakram2020@gmail.com"
+            href="mailto:mubashira.0967@gmail.com"
             className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground transition-transform hover:scale-[1.03]"
           >
-            <Mail className="h-4 w-4" /> mubashiraakram2020@gmail.com
+            <Mail className="h-4 w-4" /> mubashira.0967@gmail.com
           </a>
           <a
             href="https://github.com/"
