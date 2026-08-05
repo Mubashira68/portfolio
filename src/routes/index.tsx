@@ -152,7 +152,7 @@ function Portfolio() {
                 See what I've built <ArrowUpRight className="h-4 w-4" />
               </a>
               <a
-                href="mailto:mubashiraakram2020@gmail.com"
+                href="mailto:mubashira.0967@gmail.com"
                 className="inline-flex items-center gap-2 rounded-full border border-border px-6 py-3 text-sm font-medium transition-colors hover:border-primary hover:text-primary"
               >
                 <Mail className="h-4 w-4" /> Say hello
