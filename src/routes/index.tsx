@@ -96,6 +96,25 @@ const nowNext = [
   },
 ];
 
+const skills = [
+  {
+    category: "Android & UI",
+    items: ["Kotlin", "Jetpack Compose", "XML Layouts", "Material Design 3"],
+  },
+  {
+    category: "Architecture & State",
+    items: ["MVVM", "Clean Architecture", "Coroutines", "Flow", "LiveData"],
+  },
+  {
+    category: "Data & Backend",
+    items: ["Room", "SQLite", "Firebase", "REST APIs", "Retrofit"],
+  },
+  {
+    category: "Tools & Craft",
+    items: ["Git", "Android Studio", "Performance Profiling", "Crashlytics"],
+  },
+];
+
 function Portfolio() {
   return (
     <main className="min-h-screen bg-background text-foreground">
@@ -133,7 +152,7 @@ function Portfolio() {
                 See what I've built <ArrowUpRight className="h-4 w-4" />
               </a>
               <a
-                href="mailto:mubashiraakram2020@gmail.com"
+                href="mailto:mubashira.0967@gmail.com"
                 className="inline-flex items-center gap-2 rounded-full border border-border px-6 py-3 text-sm font-medium transition-colors hover:border-primary hover:text-primary"
               >
                 <Mail className="h-4 w-4" /> Say hello
@@ -183,6 +202,36 @@ function Portfolio() {
               </article>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Skills */}
+      <section className="mx-auto max-w-6xl px-6 py-20">
+        <h2 className="font-display text-3xl tracking-tight sm:text-4xl">
+          What I play with
+        </h2>
+        <p className="mt-3 max-w-2xl text-muted-foreground">
+          The stack I reach for when I'm turning an idea into something that fits in a pocket.
+        </p>
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {skills.map((group) => (
+            <article
+              key={group.category}
+              className="rounded-2xl border border-border bg-card p-7 transition-colors hover:border-primary/50"
+            >
+              <h3 className="font-display text-lg">{group.category}</h3>
+              <ul className="mt-5 flex flex-wrap gap-2">
+                {group.items.map((item) => (
+                  <li
+                    key={item}
+                    className="rounded-full border border-border bg-background px-3 py-1 font-mono text-xs text-muted-foreground"
+                  >
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))}
         </div>
       </section>
 
