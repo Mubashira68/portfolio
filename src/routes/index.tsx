@@ -82,7 +82,7 @@ const nowNext = [
   {
     icon: Sparkles,
     label: "Right now",
-    text: "Shipping Compose rewrites of legacy screens at Sybrid, and taking freelance mobile work on the side.",
+    text: "Shipping Compose rewrites at Sybrid, and taking freelance mobile work on the side — recent projects put Flutter and .NET on my bench too.",
   },
   {
     icon: Brain,
@@ -108,6 +108,10 @@ const skills = [
   {
     category: "Data & Backend",
     items: ["Room", "SQLite", "Firebase", "REST APIs", "Retrofit"],
+  },
+  {
+    category: "Cross-platform & Backend",
+    items: ["Flutter", ".NET", "C#", "ASP.NET Core"],
   },
   {
     category: "Tools & Craft",
@@ -213,7 +217,7 @@ function Portfolio() {
         <p className="mt-3 max-w-2xl text-muted-foreground">
           The stack I reach for when I'm turning an idea into something that fits in a pocket.
         </p>
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {skills.map((group) => (
             <article
               key={group.category}
