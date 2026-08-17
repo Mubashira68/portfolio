@@ -82,7 +82,7 @@ const nowNext = [
   {
     icon: Sparkles,
     label: "Right now",
-    text: "Shipping Compose rewrites of legacy screens at Sybrid, and taking freelance mobile work on the side.",
+    text: "Shipping Compose rewrites at Sybrid, and taking freelance mobile work on the side — recent projects put Flutter and .NET on my bench too.",
   },
   {
     icon: Brain,
@@ -108,6 +108,10 @@ const skills = [
   {
     category: "Data & Backend",
     items: ["Room", "SQLite", "Firebase", "REST APIs", "Retrofit"],
+  },
+  {
+    category: "Cross-platform & Backend",
+    items: ["Flutter", ".NET", "C#", "ASP.NET Core"],
   },
   {
     category: "Tools & Craft",
