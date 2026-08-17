@@ -305,10 +305,7 @@ function Portfolio() {
             ))}
           </div>
           <p className="mt-10 max-w-3xl text-sm leading-relaxed text-muted-foreground">
-            The short version of the résumé: two years building Android at
-            Sybrid, a BS in Information Technology, and a handful of freelance
-            apps and websites along the way. The long version is a PDF — happy
-            to send it if that's what you need.
+            {"\n"}
           </p>
         </div>
       </section>
