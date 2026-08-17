@@ -217,7 +217,7 @@ function Portfolio() {
         <p className="mt-3 max-w-2xl text-muted-foreground">
           The stack I reach for when I'm turning an idea into something that fits in a pocket.
         </p>
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {skills.map((group) => (
             <article
               key={group.category}
