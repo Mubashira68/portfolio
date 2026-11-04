@@ -25,7 +25,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "I'm Mubashira, an Android developer in Karachi. I care about apps that stay fast, work offline and don't crash. Here's how I think, what I build and what I'm learning next.",
+          "I'm Mubashira, an Android developer in Karachi with 2.5+ years of production experience in Kotlin and Jetpack Compose. Here's how I think, what I build and what I'm learning next.",
       },
       {
         property: "og:title",
@@ -92,12 +92,12 @@ const nowNext = [
   {
     icon: Sparkles,
     label: "Right now",
-    text: "Shipping Compose rewrites at Sybrid, and taking freelance mobile work on the side — recent projects put Flutter and .NET on my bench too.",
+    text: "2.5+ years into building production Android at Sybrid, and taking freelance mobile work on the side — most recently a Flutter + .NET app I carried from UI to a deployed server.",
   },
   {
     icon: Brain,
     label: "Learning",
-    text: "Starting an MS in Artificial Intelligence — I want to bring on-device intelligence into the apps I build.",
+    text: "Pursuing an MS in Artificial Intelligence at Bahria University — I want to bring on-device intelligence into the apps I build.",
   },
   {
     icon: Compass,
@@ -353,9 +353,6 @@ function Portfolio() {
               </div>
             ))}
           </div>
-          <p className="mt-10 max-w-3xl text-sm leading-relaxed text-muted-foreground">
-            {"\n"}
-          </p>
         </div>
       </section>
 
@@ -374,6 +371,12 @@ function Portfolio() {
             className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground transition-transform hover:scale-[1.03]"
           >
             <Mail className="h-4 w-4" /> mubashira.0967@gmail.com
+          </a>
+          <a
+            href="tel:+923111069850"
+            className="inline-flex items-center gap-2 rounded-full border border-border px-5 py-3 text-sm transition-colors hover:border-primary hover:text-primary"
+          >
+            <Phone className="h-4 w-4" /> +92 311 1069850
           </a>
           <a
             href="https://github.com/"
