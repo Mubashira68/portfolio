@@ -2,9 +2,11 @@ import { createFileRoute } from "@tanstack/react-router";
 import heroImg from "@/assets/hero.jpg";
 import petManiaImg from "@/assets/project-petmania.jpg";
 import quizImg from "@/assets/project-quiz.jpg";
+import eyeCareImg from "@/assets/project-eyecare.jpg";
 
 import {
   Mail,
+  Phone,
   Github,
   Linkedin,
   ArrowUpRight,
@@ -61,20 +63,28 @@ const beliefs = [
 
 const projects = [
   {
+    img: eyeCareImg,
+    name: "20-20-20 Eye Care App",
+    tag: "Google Play, coming soon",
+    story:
+      "Every 20 minutes, look 20 feet away for 20 seconds — a tiny rule that saves your eyes, wrapped into a native Kotlin app that nudges you at the right moment. Built it end to end for my own screen-tired eyes, and it's days away from a Play Store release.",
+    stack: ["Kotlin", "Android SDK", "Native UI"],
+  },
+  {
     img: petManiaImg,
     name: "Pet Mania",
-    tag: "Personal project",
+    tag: "Final year project",
     story:
-      "I wanted a place where people could find, adopt and care for pets without a dozen WhatsApp groups. It taught me realtime data the hard way — auth, live listings and image uploads all talking to each other without stepping on toes.",
-    stack: ["Kotlin", "Firebase Auth", "Realtime DB", "MVVM"],
+      "A marketplace where people find, adopt and book sitters for pets — live chat included. It taught me realtime data the hard way: auth, live listings, chat and image uploads all talking to each other without stepping on toes.",
+    stack: ["Kotlin", "Firebase Auth", "Realtime DB", "Cloud Storage"],
   },
   {
     img: quizImg,
     name: "Quiz App",
     tag: "Where it started",
     story:
-      "My first real app. Timed rounds, score tracking, a stubborn state bug that took me a weekend. Nothing fancy — but it's the project that convinced me I actually liked building things for a screen in someone's hand.",
-    stack: ["Java", "Android SDK", "SQLite"],
+      "My first real app. Timed rounds, score tracking, and questions hosted on Firebase — so content updates without shipping a new version. A stubborn state bug cost me a weekend, and convinced me I actually liked building for a screen in someone's hand.",
+    stack: ["Java", "Android SDK", "Firebase"],
   },
 ];
 
@@ -98,24 +108,59 @@ const nowNext = [
 
 const skills = [
   {
-    category: "Android & UI",
-    items: ["Kotlin", "Jetpack Compose", "XML Layouts", "Material Design 3"],
+    category: "Languages",
+    items: ["Kotlin", "Java", "Dart"],
+  },
+  {
+    category: "Android",
+    items: [
+      "Jetpack Compose",
+      "Android SDK",
+      "ViewModel",
+      "LiveData",
+      "Material Design 3",
+    ],
   },
   {
     category: "Architecture & State",
-    items: ["MVVM", "Clean Architecture", "Coroutines", "Flow", "LiveData"],
+    items: ["MVVM", "Coroutines", "Room", "Retrofit"],
   },
   {
-    category: "Data & Backend",
-    items: ["Room", "SQLite", "Firebase", "REST APIs", "Retrofit"],
+    category: "Backend & APIs",
+    items: [
+      "REST APIs",
+      ".NET Web API",
+      "Firebase Auth",
+      "Realtime DB",
+      "Cloud Messaging",
+      "Crashlytics",
+    ],
   },
   {
-    category: "Cross-platform & Backend",
-    items: ["Flutter", ".NET", "C#", "ASP.NET Core"],
+    category: "Cross-platform",
+    items: ["Flutter", "C#", ".NET"],
   },
   {
-    category: "Tools & Craft",
-    items: ["Git", "Android Studio", "Performance Profiling", "Crashlytics"],
+    category: "Tools & Practices",
+    items: [
+      "Android Studio",
+      "Visual Studio",
+      "Git & GitHub",
+      "CI/CD",
+      "Agile/Scrum",
+      "Crash analysis",
+      "Code review",
+      "Testing",
+    ],
+  },
+  {
+    category: "AI & Prompting",
+    items: [
+      "Prompt engineering",
+      "AI-assisted development",
+      "Working with LLMs",
+      "MS in AI (in progress)",
+    ],
   },
 ];
 
