@@ -2,9 +2,11 @@ import { createFileRoute } from "@tanstack/react-router";
 import heroImg from "@/assets/hero.jpg";
 import petManiaImg from "@/assets/project-petmania.jpg";
 import quizImg from "@/assets/project-quiz.jpg";
+import eyeCareImg from "@/assets/project-eyecare.jpg";
 
 import {
   Mail,
+  Phone,
   Github,
   Linkedin,
   ArrowUpRight,
@@ -23,7 +25,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "I'm Mubashira, an Android developer in Karachi. I care about apps that stay fast, work offline and don't crash. Here's how I think, what I build and what I'm learning next.",
+          "I'm Mubashira, an Android developer in Karachi with 2.5+ years of production experience in Kotlin and Jetpack Compose. Here's how I think, what I build and what I'm learning next.",
       },
       {
         property: "og:title",
@@ -61,20 +63,28 @@ const beliefs = [
 
 const projects = [
   {
+    img: eyeCareImg,
+    name: "20-20-20 Eye Care App",
+    tag: "Google Play, coming soon",
+    story:
+      "Every 20 minutes, look 20 feet away for 20 seconds — a tiny rule that saves your eyes, wrapped into a native Kotlin app that nudges you at the right moment. Built it end to end for my own screen-tired eyes, and it's days away from a Play Store release.",
+    stack: ["Kotlin", "Android SDK", "Native UI"],
+  },
+  {
     img: petManiaImg,
     name: "Pet Mania",
-    tag: "Personal project",
+    tag: "Final year project",
     story:
-      "I wanted a place where people could find, adopt and care for pets without a dozen WhatsApp groups. It taught me realtime data the hard way — auth, live listings and image uploads all talking to each other without stepping on toes.",
-    stack: ["Kotlin", "Firebase Auth", "Realtime DB", "MVVM"],
+      "A marketplace where people find, adopt and book sitters for pets — live chat included. It taught me realtime data the hard way: auth, live listings, chat and image uploads all talking to each other without stepping on toes.",
+    stack: ["Kotlin", "Firebase Auth", "Realtime DB", "Cloud Storage"],
   },
   {
     img: quizImg,
     name: "Quiz App",
     tag: "Where it started",
     story:
-      "My first real app. Timed rounds, score tracking, a stubborn state bug that took me a weekend. Nothing fancy — but it's the project that convinced me I actually liked building things for a screen in someone's hand.",
-    stack: ["Java", "Android SDK", "SQLite"],
+      "My first real app. Timed rounds, score tracking, and questions hosted on Firebase — so content updates without shipping a new version. A stubborn state bug cost me a weekend, and convinced me I actually liked building for a screen in someone's hand.",
+    stack: ["Java", "Android SDK", "Firebase"],
   },
 ];
 
@@ -82,12 +92,12 @@ const nowNext = [
   {
     icon: Sparkles,
     label: "Right now",
-    text: "Shipping Compose rewrites at Sybrid, and taking freelance mobile work on the side — recent projects put Flutter and .NET on my bench too.",
+    text: "2.5+ years into building production Android at Sybrid, and taking freelance mobile work on the side — most recently a Flutter + .NET app I carried from UI to a deployed server.",
   },
   {
     icon: Brain,
     label: "Learning",
-    text: "Starting an MS in Artificial Intelligence — I want to bring on-device intelligence into the apps I build.",
+    text: "Pursuing an MS in Artificial Intelligence at Bahria University — I want to bring on-device intelligence into the apps I build.",
   },
   {
     icon: Compass,
@@ -98,24 +108,59 @@ const nowNext = [
 
 const skills = [
   {
-    category: "Android & UI",
-    items: ["Kotlin", "Jetpack Compose", "XML Layouts", "Material Design 3"],
+    category: "Languages",
+    items: ["Kotlin", "Java", "Dart"],
+  },
+  {
+    category: "Android",
+    items: [
+      "Jetpack Compose",
+      "Android SDK",
+      "ViewModel",
+      "LiveData",
+      "Material Design 3",
+    ],
   },
   {
     category: "Architecture & State",
-    items: ["MVVM", "Clean Architecture", "Coroutines", "Flow", "LiveData"],
+    items: ["MVVM", "Coroutines", "Room", "Retrofit"],
   },
   {
-    category: "Data & Backend",
-    items: ["Room", "SQLite", "Firebase", "REST APIs", "Retrofit"],
+    category: "Backend & APIs",
+    items: [
+      "REST APIs",
+      ".NET Web API",
+      "Firebase Auth",
+      "Realtime DB",
+      "Cloud Messaging",
+      "Crashlytics",
+    ],
   },
   {
-    category: "Cross-platform & Backend",
-    items: ["Flutter", ".NET", "C#", "ASP.NET Core"],
+    category: "Cross-platform",
+    items: ["Flutter", "C#", ".NET"],
   },
   {
-    category: "Tools & Craft",
-    items: ["Git", "Android Studio", "Performance Profiling", "Crashlytics"],
+    category: "Tools & Practices",
+    items: [
+      "Android Studio",
+      "Visual Studio",
+      "Git & GitHub",
+      "CI/CD",
+      "Agile/Scrum",
+      "Crash analysis",
+      "Code review",
+      "Testing",
+    ],
+  },
+  {
+    category: "AI & Prompting",
+    items: [
+      "Prompt engineering",
+      "AI-assisted development",
+      "Working with LLMs",
+      "MS in AI (in progress)",
+    ],
   },
 ];
 
@@ -308,9 +353,6 @@ function Portfolio() {
               </div>
             ))}
           </div>
-          <p className="mt-10 max-w-3xl text-sm leading-relaxed text-muted-foreground">
-            {"\n"}
-          </p>
         </div>
       </section>
 
@@ -329,6 +371,12 @@ function Portfolio() {
             className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground transition-transform hover:scale-[1.03]"
           >
             <Mail className="h-4 w-4" /> mubashira.0967@gmail.com
+          </a>
+          <a
+            href="tel:+923111069850"
+            className="inline-flex items-center gap-2 rounded-full border border-border px-5 py-3 text-sm transition-colors hover:border-primary hover:text-primary"
+          >
+            <Phone className="h-4 w-4" /> +92 311 1069850
           </a>
           <a
             href="https://github.com/"
