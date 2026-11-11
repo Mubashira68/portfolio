@@ -1,40 +1,42 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useEffect } from "react";
 import heroImg from "@/assets/hero.jpg";
 import petManiaImg from "@/assets/project-petmania.jpg";
 import quizImg from "@/assets/project-quiz.jpg";
 import eyeCareImg from "@/assets/project-eyecare.jpg";
-
 import {
-  Mail,
-  Phone,
-  Github,
-  Linkedin,
+  ArrowDown,
   ArrowUpRight,
-  Sparkles,
+  Atom,
+  Braces,
   Bug,
+  Code2,
+  Github,
+  Heart,
+  Layers3,
+  Linkedin,
+  Mail,
+  MapPin,
+  MessageCircle,
+  Phone,
+  Sparkles,
   WifiOff,
-  Layers,
-  Brain,
-  Compass,
 } from "lucide-react";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Mubashira — Android Developer Who Loves Fixing Hard Things" },
+      { title: "Mubashira | Mobile Developer & App Maker" },
       {
         name: "description",
         content:
-          "I'm Mubashira, an Android developer in Karachi with 2.5+ years of production experience in Kotlin and Jetpack Compose. Here's how I think, what I build and what I'm learning next.",
+          "Meet Mubashira, a Karachi-based mobile developer building thoughtful Android and Flutter apps with Kotlin, Java, Dart, and .NET.",
       },
-      {
-        property: "og:title",
-        content: "Mubashira — Android Developer Who Loves Fixing Hard Things",
-      },
+      { property: "og:title", content: "Mubashira | Mobile Developer & App Maker" },
       {
         property: "og:description",
         content:
-          "Kotlin & Jetpack Compose developer in Karachi. A portfolio about how I work, not a list of job duties.",
+          "Thoughtful mobile apps, dependable by design. Explore Mubashira's projects, skills, and story.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -46,285 +48,269 @@ export const Route = createFileRoute("/")({
 const beliefs = [
   {
     icon: Bug,
-    title: "A crash is a broken promise",
-    body: "My favourite kind of work is the unglamorous kind: chasing a memory leak through thread dumps until the crash graph flatlines. Reliability is a feature users feel even when they can't name it.",
+    title: "Reliability is a feeling",
+    text: "A crash is a broken promise. I like tracking the stubborn edge cases until an app feels dependable, even when nobody notices the fix.",
+    tone: "belief-coral",
   },
   {
     icon: WifiOff,
-    title: "Build for the weakest signal",
-    body: "Most of the people using our apps are on a patchy connection in a moving rickshaw. I design the data layer offline-first so the app never blames the user for their network.",
+    title: "Real life has weak signal",
+    text: "People use apps on the move, on patchy connections. I think about offline-first data so a dropped network doesn't have to stop the day.",
+    tone: "belief-mint",
   },
   {
-    icon: Layers,
-    title: "Simple screens are the hard ones",
-    body: "I'd rather delete a layer than add one. Compose gave me the vocabulary to make screens that are readable in code and calm on the eye.",
+    icon: Layers3,
+    title: "Clarity takes craft",
+    text: "The simplest screen is often the hardest one to get right. I enjoy shaping interfaces that are calm to use and clear to build on.",
+    tone: "belief-yellow",
   },
 ];
 
 const projects = [
   {
-    img: eyeCareImg,
-    name: "20-20-20 Eye Care App",
-    tag: "Google Play, coming soon",
+    image: eyeCareImg,
+    alt: "Concept artwork of a phone with an eye-care reminder",
+    name: "20-20-20 Eye Care",
+    label: "A small pause for your eyes",
     story:
-      "Every 20 minutes, look 20 feet away for 20 seconds — a tiny rule that saves your eyes, wrapped into a native Kotlin app that nudges you at the right moment. Built it end to end for my own screen-tired eyes, and it's days away from a Play Store release.",
-    stack: ["Kotlin", "Android SDK", "Native UI"],
+      "A native Android app built around a simple habit: every 20 minutes, look 20 feet away for 20 seconds. I made the reminder feel like a gentle nudge, not another noisy notification.",
+    stack: ["Kotlin", "Android", "Native UI"],
+    color: "project-mint",
   },
   {
-    img: petManiaImg,
+    image: petManiaImg,
+    alt: "Pet adoption and sitter booking app concept on a phone",
     name: "Pet Mania",
-    tag: "Final year project",
+    label: "Made for the four-legged family",
     story:
-      "A marketplace where people find, adopt and book sitters for pets — live chat included. It taught me realtime data the hard way: auth, live listings, chat and image uploads all talking to each other without stepping on toes.",
-    stack: ["Kotlin", "Firebase Auth", "Realtime DB", "Cloud Storage"],
+      "A final-year Flutter project for finding pets, arranging adoptions, and booking sitters. Live chat, listings, sign-in, and pet photos all come together in one community marketplace.",
+    stack: ["Flutter", "Firebase", "Realtime chat"],
+    color: "project-coral",
   },
   {
-    img: quizImg,
+    image: quizImg,
+    alt: "Blue quiz question marks representing a mobile quiz app",
     name: "Quiz App",
-    tag: "Where it started",
+    label: "The app that started it all",
     story:
-      "My first real app. Timed rounds, score tracking, and questions hosted on Firebase — so content updates without shipping a new version. A stubborn state bug cost me a weekend, and convinced me I actually liked building for a screen in someone's hand.",
-    stack: ["Java", "Android SDK", "Firebase"],
-  },
-];
-
-const nowNext = [
-  {
-    icon: Sparkles,
-    label: "Right now",
-    text: "2.5+ years into building production Android at Sybrid, and taking freelance mobile work on the side — most recently a Flutter + .NET app I carried from UI to a deployed server.",
-  },
-  {
-    icon: Brain,
-    label: "Learning",
-    text: "Pursuing an MS in Artificial Intelligence at Bahria University — I want to bring on-device intelligence into the apps I build.",
-  },
-  {
-    icon: Compass,
-    label: "Looking for",
-    text: "Product teams who care about craft, and problems where performance and offline reliability actually matter.",
+      "My first real app turned timed rounds and scorekeeping into a weekend-long lesson in app state. Questions come from Firebase, so new content doesn't need a new app release.",
+    stack: ["Java", "Firebase", "Android"],
+    color: "project-yellow",
   },
 ];
 
 const skills = [
   {
-    category: "Languages",
+    title: "Languages",
+    icon: Code2,
     items: ["Kotlin", "Java", "Dart"],
+    tone: "skill-coral",
   },
   {
-    category: "Android",
-    items: [
-      "Jetpack Compose",
-      "Android SDK",
-      "ViewModel",
-      "LiveData",
-      "Material Design 3",
+    title: "Mobile & UI",
+    icon: Layers3,
+    items: ["Flutter", "Jetpack Compose", "Android SDK", "Material Design 3"],
+    tone: "skill-mint",
+  },
+  {
+    title: "Architecture & data",
+    icon: Braces,
+    items: ["MVVM", "Coroutines", "Room", "LiveData", "ViewModel", "Retrofit"],
+    tone: "skill-yellow",
+  },
+  {
+    title: "Testing & quality",
+    icon: Bug,
+    items: ["Testing", "Edge-case reproduction", "Crash analysis", "Code review"],
+    tone: "skill-lilac",
+  },
+  {
+    title: "Backend & APIs",
+    icon: WifiOff,
+    items: ["REST APIs", ".NET Web API", "Firebase Auth", "Realtime DB", "Cloud Messaging", "Crashlytics"],
+    tone: "skill-peach",
+  },
+  {
+    title: "AI, tools & teamwork",
+    icon: Sparkles,
+    items: ["Prompt engineering", "AI agents", "AI-assisted development", "CI/CD", "Git & GitHub", "Android Studio", "Visual Studio", "Agile/Scrum"],
+    tone: "skill-blue",
+  },
+];
+
+const roles = [
+  {
+    role: "Android Developer",
+    place: "Sybrid · A Lakson Group Company · Karachi",
+    dates: "Jul 2024 – Present",
+    tech: "Java · Kotlin · Flutter",
+    points: [
+      "Develop and maintain production mobile apps mainly in Java and Kotlin, while building features in Flutter.",
+      "Reproduce edge cases and trace memory leaks and legacy bugs with Firebase Crashlytics and manual thread analysis—cutting crash reports by 95% across core user flows.",
+      "Rebuilt key View-based screens in Jetpack Compose, addressing the UI lag users flagged in feedback.",
+      "Built an offline-first data layer with Room and Coroutines, keeping the app usable and syncing cleanly on weak or dropped connections.",
+      "Added Firebase Authentication and Cloud Messaging for sign-in and re-engagement notifications.",
+      "Own features end to end: requirements, testing, code review, and production release.",
     ],
+    mark: "01",
   },
   {
-    category: "Architecture & State",
-    items: ["MVVM", "Coroutines", "Room", "Retrofit"],
-  },
-  {
-    category: "Backend & APIs",
-    items: [
-      "REST APIs",
-      ".NET Web API",
-      "Firebase Auth",
-      "Realtime DB",
-      "Cloud Messaging",
-      "Crashlytics",
+    role: "Freelance Mobile Developer",
+    place: "Part-time",
+    dates: "Feb 2026 – Sep 2026",
+    tech: "Flutter · .NET Web API · CI/CD",
+    points: [
+      "Built a cross-platform app solo, from its Flutter interface to a .NET Web API backend and server deployment; took it through pre-launch testing ahead of Google Play submission.",
+      "Set up a Git-triggered CI/CD pipeline to deploy to the production server on every push, removing manual release steps.",
     ],
+    mark: "02",
   },
   {
-    category: "Cross-platform",
-    items: ["Flutter", "C#", ".NET"],
-  },
-  {
-    category: "Tools & Practices",
-    items: [
-      "Android Studio",
-      "Visual Studio",
-      "Git & GitHub",
-      "CI/CD",
-      "Agile/Scrum",
-      "Crash analysis",
-      "Code review",
-      "Testing",
+    role: "WordPress Developer",
+    place: "ICTNED · Karachi",
+    dates: "Jun 2022 – Mar 2023",
+    tech: "WordPress · Client collaboration",
+    points: [
+      "Delivered custom WordPress websites for multiple clients, handling requirements and client communication directly.",
     ],
-  },
-  {
-    category: "AI & Prompting",
-    items: [
-      "Prompt engineering",
-      "AI-assisted development",
-      "Working with LLMs",
-      "MS in AI (in progress)",
-    ],
+    mark: "03",
   },
 ];
 
 function Portfolio() {
+  useEffect(() => {
+    const root = document.documentElement;
+    root.classList.add("motion-ready");
+    const items = document.querySelectorAll<HTMLElement>(".reveal");
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      items.forEach((item) => item.classList.add("is-visible"));
+      return () => root.classList.remove("motion-ready");
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 },
+    );
+    items.forEach((item) => observer.observe(item));
+    return () => {
+      observer.disconnect();
+      root.classList.remove("motion-ready");
+    };
+  }, []);
+
   return (
-    <main className="min-h-screen bg-background text-foreground">
-      {/* Hero */}
-      <section className="relative overflow-hidden">
-        <div
-          className="pointer-events-none absolute -top-40 -right-32 h-96 w-96 rounded-full opacity-25 blur-3xl"
-          style={{ background: "var(--glow)" }}
-          aria-hidden
-        />
-        <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 py-20 md:grid-cols-[1.15fr_1fr] md:py-28">
-          <div>
-            <p className="font-mono text-xs uppercase tracking-[0.25em] text-primary">
-              Karachi · Android
-            </p>
-            <h1 className="mt-5 font-display text-4xl leading-[1.05] tracking-tight sm:text-5xl md:text-6xl">
-              Hi, I'm Mubashira.
-              <span className="block text-muted-foreground">
-                I build Android apps that
-                <span className="text-primary"> earn their place on the home screen.</span>
-              </span>
+    <main className="min-h-screen overflow-hidden bg-background text-foreground">
+      <header className="site-header">
+        <nav className="site-nav" aria-label="Main navigation">
+          <a className="brand-mark" href="#home" aria-label="Mubashira home">
+            m<span>.</span>
+          </a>
+          <div className="nav-links">
+            <a href="#about">About</a>
+            <a href="#work">Work</a>
+            <a href="#skills">Skills</a>
+            <a href="#journey">Journey</a>
+          </div>
+          <a className="nav-contact" href="#contact">
+            Let’s talk <ArrowUpRight aria-hidden="true" />
+          </a>
+        </nav>
+      </header>
+
+      <section id="home" className="hero-section">
+        <div className="hero-inner">
+          <div className="hero-copy">
+            <p className="eyebrow"><span className="availability-dot" /> Mobile developer · Karachi, Pakistan</p>
+            <h1>
+              I build apps that make everyday feel <span className="headline-highlight">a little easier.</span>
             </h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
-              I got into development because I liked the moment something
-              finally works. These days that means Kotlin and Jetpack Compose —
-              usually pointed at the messy parts: crashes nobody could
-              reproduce, screens that stutter, data that has to survive a dead
-              connection.
+            <p className="hero-intro">
+              Hey, I’m <strong>Mubashira</strong> — an Android and Flutter developer who cares about the details you feel: smooth screens, fewer surprises, and apps that keep their promises.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a
-                href="#work"
-                className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground transition-transform hover:scale-[1.03]"
-              >
-                See what I've built <ArrowUpRight className="h-4 w-4" />
+            <div className="hero-actions">
+              <a className="button button-primary" href="#work">
+                Explore my work <ArrowDown aria-hidden="true" />
               </a>
-              <a
-                href="mailto:mubashira.0967@gmail.com"
-                className="inline-flex items-center gap-2 rounded-full border border-border px-6 py-3 text-sm font-medium transition-colors hover:border-primary hover:text-primary"
-              >
-                <Mail className="h-4 w-4" /> Say hello
+              <a className="button button-quiet" href="mailto:mubashira.0967@gmail.com">
+                <Mail aria-hidden="true" /> Say hello
               </a>
+            </div>
+            <div className="hero-socials" aria-label="Social links">
+              <a href="https://www.linkedin.com/in/mubashira68" target="_blank" rel="noreferrer" aria-label="LinkedIn">
+                <Linkedin aria-hidden="true" />
+              </a>
+              <a href="https://github.com/Mubashira68" target="_blank" rel="noreferrer" aria-label="GitHub">
+                <Github aria-hidden="true" />
+              </a>
+              <span className="hero-social-note">Open to good ideas and kind people.</span>
             </div>
           </div>
 
-          <div className="relative">
-            <div className="overflow-hidden rounded-2xl border border-border">
-              <img
-                src={heroImg}
-                alt="Abstract render of Android app screens glowing in the dark"
-                className="h-full w-full object-cover"
-                loading="eager"
-              />
+          <div className="hero-visual reveal">
+            <div className="hero-image-wrap">
+              <img src={heroImg} alt="Glowing mobile app screens, a glimpse into Mubashira’s world of app building" fetchPriority="high" />
             </div>
-            <div className="absolute -bottom-6 -left-4 rounded-xl border border-border bg-card/90 px-5 py-4 backdrop-blur">
-              <p className="font-display text-2xl text-primary">95%</p>
-              <p className="text-xs text-muted-foreground">
-                fewer crash reports after one deep clean-up
-              </p>
+            <div className="hero-sticker">
+              <span className="sticker-spark"><Sparkles aria-hidden="true" /></span>
+              <span>Thoughtful<br />by design</span>
             </div>
+            <div className="impact-note">
+              <span className="impact-number">95%</span>
+              <span>fewer crash reports<br />across core app flows</span>
+            </div>
+            <span className="hero-caption"><span /> A little care goes a long way</span>
           </div>
         </div>
+        <div className="hero-bottomline" aria-hidden="true"><span /> Built with curiosity, care & a lot of testing <span /></div>
       </section>
 
-      {/* Beliefs */}
-      <section className="border-t border-border/60 bg-surface/40">
-        <div className="mx-auto max-w-6xl px-6 py-20">
-          <h2 className="font-display text-3xl tracking-tight sm:text-4xl">
-            How I think about the work
-          </h2>
-          <p className="mt-3 max-w-2xl text-muted-foreground">
-            Three things I keep coming back to, whatever the codebase.
+      <section id="about" className="about-section section-pad">
+        <div className="section-heading reveal">
+          <p className="eyebrow section-eyebrow">A little about how I work</p>
+          <h2>Good apps feel simple.<br /><span>Getting there takes care.</span></h2>
+          <p className="section-lede">
+            I’ve spent 2.5+ years making production apps, and I’m happiest when the complicated bits disappear behind a clear, dependable experience.
           </p>
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
-            {beliefs.map((b) => (
-              <article
-                key={b.title}
-                className="rounded-2xl border border-border bg-card p-7 transition-colors hover:border-primary/50"
-              >
-                <b.icon className="h-6 w-6 text-primary" />
-                <h3 className="mt-5 font-display text-xl">{b.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                  {b.body}
-                </p>
-              </article>
-            ))}
-          </div>
         </div>
-      </section>
-
-      {/* Skills */}
-      <section className="mx-auto max-w-6xl px-6 py-20">
-        <h2 className="font-display text-3xl tracking-tight sm:text-4xl">
-          What I play with
-        </h2>
-        <p className="mt-3 max-w-2xl text-muted-foreground">
-          The stack I reach for when I'm turning an idea into something that fits in a pocket.
-        </p>
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {skills.map((group) => (
-            <article
-              key={group.category}
-              className="rounded-2xl border border-border bg-card p-7 transition-colors hover:border-primary/50"
-            >
-              <h3 className="font-display text-lg">{group.category}</h3>
-              <ul className="mt-5 flex flex-wrap gap-2">
-                {group.items.map((item) => (
-                  <li
-                    key={item}
-                    className="rounded-full border border-border bg-background px-3 py-1 font-mono text-xs text-muted-foreground"
-                  >
-                    {item}
-                  </li>
-                ))}
-              </ul>
+        <div className="belief-grid">
+          {beliefs.map((belief, index) => (
+            <article className={`belief-card ${belief.tone} reveal`} key={belief.title}>
+              <span className="belief-index">0{index + 1}</span>
+              <div className="belief-icon"><belief.icon aria-hidden="true" /></div>
+              <h3>{belief.title}</h3>
+              <p>{belief.text}</p>
             </article>
           ))}
         </div>
       </section>
 
-      {/* Work */}
-      <section id="work" className="mx-auto max-w-6xl px-6 py-20">
-        <h2 className="font-display text-3xl tracking-tight sm:text-4xl">
-          Things I've made
-        </h2>
-        <p className="mt-3 max-w-2xl text-muted-foreground">
-          Fewer screenshots, more of the reason each one exists.
-        </p>
-        <div className="mt-12 space-y-8">
-          {projects.map((p, i) => (
-            <article
-              key={p.name}
-              className="group grid gap-8 overflow-hidden rounded-2xl border border-border bg-card md:grid-cols-2"
-            >
-              <div
-                className={`overflow-hidden ${i % 2 ? "md:order-2" : ""}`}
-              >
-                <img
-                  src={p.img}
-                  alt={`${p.name} app concept artwork`}
-                  className="h-64 w-full object-cover transition-transform duration-500 group-hover:scale-105 md:h-full"
-                  loading="lazy"
-                />
+      <section id="work" className="work-section section-pad">
+        <div className="section-heading section-heading-row reveal">
+          <div>
+            <p className="eyebrow section-eyebrow">Made with a reason</p>
+            <h2>Small screens.<br /><span>Big thought behind them.</span></h2>
+          </div>
+          <p className="section-lede">Each project taught me something new about people, product details, and what it takes to make an app feel right.</p>
+        </div>
+        <div className="project-grid">
+          {projects.map((project, index) => (
+            <article className={`project-card ${project.color} reveal`} key={project.name}>
+              <div className="project-image">
+                <img src={project.image} alt={project.alt} loading="lazy" />
+                <span className="project-number">0{index + 1}</span>
               </div>
-              <div className="p-8">
-                <p className="font-mono text-xs uppercase tracking-[0.2em] text-accent">
-                  {p.tag}
-                </p>
-                <h3 className="mt-3 font-display text-2xl">{p.name}</h3>
-                <p className="mt-4 leading-relaxed text-muted-foreground">
-                  {p.story}
-                </p>
-                <ul className="mt-6 flex flex-wrap gap-2">
-                  {p.stack.map((s) => (
-                    <li
-                      key={s}
-                      className="rounded-full border border-border px-3 py-1 font-mono text-xs text-muted-foreground"
-                    >
-                      {s}
-                    </li>
-                  ))}
+              <div className="project-content">
+                <p className="project-label">{project.label}</p>
+                <h3>{project.name}</h3>
+                <p className="project-story">{project.story}</p>
+                <ul className="tag-list" aria-label={`${project.name} technologies`}>
+                  {project.stack.map((item) => <li key={item}>{item}</li>)}
                 </ul>
               </div>
             </article>
@@ -332,73 +318,102 @@ function Portfolio() {
         </div>
       </section>
 
-      {/* Now / next */}
-      <section className="border-y border-border/60 bg-surface/40">
-        <div className="mx-auto max-w-6xl px-6 py-20">
-          <h2 className="font-display text-3xl tracking-tight sm:text-4xl">
-            Where I'm at
-          </h2>
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
-            {nowNext.map((n) => (
-              <div key={n.label} className="rounded-2xl border border-border bg-card p-7">
-                <div className="flex items-center gap-2 text-primary">
-                  <n.icon className="h-4 w-4" />
-                  <span className="font-mono text-xs uppercase tracking-[0.2em]">
-                    {n.label}
-                  </span>
-                </div>
-                <p className="mt-4 leading-relaxed text-muted-foreground">
-                  {n.text}
-                </p>
+      <section id="skills" className="skills-section section-pad">
+        <div className="section-heading reveal">
+          <p className="eyebrow section-eyebrow">My toolkit</p>
+          <h2>Curiosity in one hand,<br /><span>the right tool in the other.</span></h2>
+          <p className="section-lede">From the first sketch of a screen to the last edge case before release, here’s what I bring to the build.</p>
+        </div>
+        <div className="skills-grid">
+          {skills.map((group, index) => (
+            <article className={`skill-card ${group.tone} reveal`} key={group.title}>
+              <div className="skill-card-top">
+                <span className="skill-icon"><group.icon aria-hidden="true" /></span>
+                <span className="skill-count">0{index + 1}</span>
               </div>
+              <h3>{group.title}</h3>
+              <ul className="skill-tags">
+                {group.items.map((item) => <li key={item}>{item}</li>)}
+              </ul>
+            </article>
+          ))}
+        </div>
+        <div className="ai-note reveal">
+          <div className="ai-note-icon"><Atom aria-hidden="true" /></div>
+          <div>
+            <p className="eyebrow">A curious mind, always learning</p>
+            <p>I’m pursuing an <strong>MS in Artificial Intelligence</strong> and exploring prompt engineering and AI agents as thoughtful partners in building and shipping software.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="journey" className="journey-section section-pad">
+        <div className="journey-inner">
+          <div className="journey-heading reveal">
+            <p className="eyebrow section-eyebrow">The path so far</p>
+            <h2>Learning by<br /><span>making things real.</span></h2>
+            <p className="section-lede">Every role added a new layer: understanding people, building for real conditions, and taking the work all the way to release.</p>
+            <div className="journey-location"><MapPin aria-hidden="true" /> Karachi, Pakistan</div>
+          </div>
+          <div className="timeline">
+            {roles.map((role) => (
+              <article className="timeline-item reveal" key={role.role}>
+                <div className="timeline-marker"><span>{role.mark}</span></div>
+                <div className="timeline-content">
+                  <div className="timeline-title-row">
+                    <div><h3>{role.role}</h3><p className="timeline-place">{role.place}</p></div>
+                    <span className="timeline-dates">{role.dates}</span>
+                  </div>
+                  <p className="timeline-tech">{role.tech}</p>
+                  <ul className="timeline-points">
+                    {role.points.map((point) => <li key={point}>{point}</li>)}
+                  </ul>
+                </div>
+              </article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Contact */}
-      <section className="mx-auto max-w-3xl px-6 py-24 text-center">
-        <h2 className="font-display text-3xl tracking-tight sm:text-4xl">
-          Want to build something together?
-        </h2>
-        <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
-          I like hearing about odd problems as much as tidy ones. Drop me a line
-          and tell me what you're working on.
-        </p>
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-          <a
-            href="mailto:mubashira.0967@gmail.com"
-            className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground transition-transform hover:scale-[1.03]"
-          >
-            <Mail className="h-4 w-4" /> mubashira.0967@gmail.com
-          </a>
-          <a
-            href="tel:+923111069850"
-            className="inline-flex items-center gap-2 rounded-full border border-border px-5 py-3 text-sm transition-colors hover:border-primary hover:text-primary"
-          >
-            <Phone className="h-4 w-4" /> +92 311 1069850
-          </a>
-          <a
-            href="https://github.com/"
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-full border border-border px-5 py-3 text-sm transition-colors hover:border-primary hover:text-primary"
-          >
-            <Github className="h-4 w-4" /> GitHub
-          </a>
-          <a
-            href="https://www.linkedin.com/"
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-full border border-border px-5 py-3 text-sm transition-colors hover:border-primary hover:text-primary"
-          >
-            <Linkedin className="h-4 w-4" /> LinkedIn
-          </a>
+      <section className="education-section section-pad">
+        <div className="education-banner reveal">
+          <div className="education-intro">
+            <p className="eyebrow">Always learning</p>
+            <h2>There’s always<br />another question.</h2>
+            <p>My curiosity about how technology thinks—and how people use it—keeps sending me back to the classroom.</p>
+          </div>
+          <div className="education-list">
+            <article className="education-item">
+              <span className="education-icon"><Sparkles aria-hidden="true" /></span>
+              <div><p className="education-degree">MS in Artificial Intelligence</p><p className="education-school">Bahria University Karachi</p></div>
+              <span className="education-date">Sep 2026 – Present</span>
+            </article>
+            <article className="education-item">
+              <span className="education-icon"><Heart aria-hidden="true" /></span>
+              <div><p className="education-degree">BS in Information Technology</p><p className="education-school">Bahria University Karachi</p></div>
+              <span className="education-date">2021 – 2025</span>
+            </article>
+          </div>
         </div>
-        <p className="mt-14 font-mono text-xs text-muted-foreground">
-          Mubashira · Android Developer · Karachi, Pakistan
-        </p>
       </section>
+
+      <footer id="contact" className="contact-section section-pad">
+        <div className="contact-inner reveal">
+          <div className="contact-decoration" aria-hidden="true"><MessageCircle /><Sparkles /></div>
+          <p className="eyebrow">Have a good one in mind?</p>
+          <h2>Let’s make something<br /><span>people love using.</span></h2>
+          <p className="contact-copy">I’m always up for a kind conversation about a curious problem, a thoughtful product, or what we could build together.</p>
+          <a className="button button-contact" href="mailto:mubashira.0967@gmail.com">
+            <Mail aria-hidden="true" /> mubashira.0967@gmail.com <ArrowUpRight aria-hidden="true" />
+          </a>
+          <div className="contact-links">
+            <a href="tel:+923111069850"><Phone aria-hidden="true" /> +92 311 1069850</a>
+            <a href="https://www.linkedin.com/in/mubashira68" target="_blank" rel="noreferrer"><Linkedin aria-hidden="true" /> LinkedIn</a>
+            <a href="https://github.com/Mubashira68" target="_blank" rel="noreferrer"><Github aria-hidden="true" /> GitHub</a>
+          </div>
+          <div className="footer-bottom"><a className="brand-mark" href="#home" aria-label="Back to top">m<span>.</span></a><span>Made with care by Mubashira · Karachi, Pakistan</span><a href="#home" className="back-to-top">Back to top ↑</a></div>
+        </div>
+      </footer>
     </main>
   );
 }
