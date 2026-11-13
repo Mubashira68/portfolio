@@ -140,27 +140,33 @@ const skills = [
 
 const roles = [
   {
+    chapter: "Reliability is built in the details",
     role: "Android Developer",
-    place: "Sybrid · A Lakson Group Company · Karachi",
+    place: "Sybrid · Karachi",
     dates: "Jul 2024 – Present",
     story:
-      "At Sybrid, I work across Java, Kotlin, and Flutter, carrying features from the first conversation through testing, review, and release. I’m proudest of the patient debugging: tracing leaks, thread issues, and edge cases helped cut crash reports by 95% across core flows. I’ve also moved lagging screens to Compose and made key journeys work offline with Room and Coroutines, while Firebase supports sign-in and messaging.",
+      "I joined a team building apps people rely on every day. One stubborn issue taught me how much patient investigation matters: follow the evidence, fix the root cause, then stay with it through release. That work helped reduce crash reports across core journeys by 95%.",
+    aside: "95% fewer crash reports",
     mark: "01",
   },
   {
+    chapter: "Taking an idea all the way to launch",
     role: "Freelance Mobile Developer",
     place: "Part-time",
     dates: "Feb 2026 – Sep 2026",
     story:
-      "Freelancing gave me the chance to own the whole journey: shaping a Flutter app, building its .NET Web API, and getting it ready for Google Play. I also set up a Git-triggered CI/CD pipeline so each push could reach the production server without a manual release routine.",
+      "Working independently meant thinking beyond the screen. I brought a Flutter app and its .NET service through testing and server setup, then made releases less of a scramble by automating deployment ahead of its Google Play submission.",
+    aside: "Flutter · .NET · CI/CD",
     mark: "02",
   },
   {
+    chapter: "Start by listening",
     role: "WordPress Developer",
     place: "ICTNED · Karachi",
     dates: "Jun 2022 – Mar 2023",
     story:
-      "At ICTNED, I built custom WordPress websites for different clients. Listening closely, translating their needs, and staying in direct conversation taught me that good software starts well before the first line of code.",
+      "Building websites for different clients taught me to ask better questions before I start building. Turning real conversations into something useful is still one of my favorite parts of the work.",
+    aside: "Custom websites · Client collaboration",
     mark: "03",
   },
 ];
@@ -338,9 +344,9 @@ function Portfolio() {
       <section id="journey" className="journey-section section-pad">
         <div className="journey-inner">
           <div className="journey-heading reveal">
-            <p className="eyebrow section-eyebrow">A few chapters</p>
-            <h2>The work<br /><span>behind the work.</span></h2>
-            <p className="section-lede">Different teams, different problems—and a clearer sense of the developer I want to be: curious, thoughtful, and someone people can count on.</p>
+            <p className="eyebrow section-eyebrow">What the work taught me</p>
+            <h2>How I got<br /><span>here, honestly.</span></h2>
+            <p className="section-lede">A few turning points that shaped how I build, collaborate, and care for the details.</p>
             <div className="journey-location"><MapPin aria-hidden="true" /> Karachi, Pakistan</div>
           </div>
           <div className="timeline">
@@ -349,10 +355,14 @@ function Portfolio() {
                 <div className="timeline-marker"><span>{role.mark}</span></div>
                 <div className="timeline-content">
                   <div className="timeline-title-row">
-                    <div><h3>{role.role}</h3><p className="timeline-place">{role.place}</p></div>
+                    <div>
+                      <p className="timeline-context">{role.role} <span>·</span> {role.place}</p>
+                      <h3>{role.chapter}</h3>
+                    </div>
                     <span className="timeline-dates">{role.dates}</span>
                   </div>
                   <p className="timeline-story">{role.story}</p>
+                  <p className="timeline-aside">{role.aside}</p>
                 </div>
               </article>
             ))}
