@@ -43,9 +43,9 @@
 
 :root {
   --radius: 0.5rem;
-  --background: oklch(0.99 0.008 95);
+  --background: oklch(1 0 0);
   --foreground: oklch(0.24 0.035 258);
-  --surface: oklch(0.975 0.014 95);
+  --surface: oklch(0.975 0.008 230);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.24 0.035 258);
   --popover: oklch(1 0 0);
@@ -107,7 +107,8 @@
 }
 
 .site-header {
-  position: relative;
+  position: sticky;
+  top: 0;
   z-index: 10;
   width: 100%;
   border-bottom: 1px solid color-mix(in oklab, var(--border) 75%, transparent);
@@ -182,8 +183,7 @@
 .hero-section {
   position: relative;
   overflow: hidden;
-  background-image: linear-gradient(90deg, transparent 49.9%, color-mix(in oklab, var(--primary) 4%, transparent) 50%, transparent 50.1%);
-  background-size: 100% 100%;
+  background: var(--background);
 }
 
 .hero-inner {
@@ -346,9 +346,10 @@
   position: relative;
   overflow: hidden;
   aspect-ratio: 0.99;
-  border-radius: 44% 44% 14px 14px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
   background: var(--sky);
-  box-shadow: var(--shadow-soft);
+  box-shadow: 16px 16px 0 var(--mint);
 }
 
 .hero-image-wrap::after {
@@ -517,7 +518,7 @@
   min-height: 240px;
   overflow: hidden;
   border: 1px solid color-mix(in oklab, var(--foreground) 6%, transparent);
-  border-radius: 10px;
+  border-radius: 4px;
   padding: 27px;
   transition: transform 220ms ease, box-shadow 220ms ease;
 }
@@ -604,10 +605,9 @@
 
 .project-card {
   overflow: hidden;
-  border: 1px solid var(--border);
-  border-radius: 9px;
-  background: var(--card);
-  transition: transform 220ms ease, box-shadow 220ms ease;
+  border-bottom: 1px solid var(--border);
+  background: transparent;
+  transition: transform 220ms ease;
 }
 
 .project-card:hover {
@@ -618,8 +618,21 @@
 .project-image {
   position: relative;
   overflow: hidden;
-  aspect-ratio: 1.43;
+  aspect-ratio: 1.12;
+  border-radius: 4px;
   background: var(--surface);
+}
+
+.project-card:nth-child(2) {
+  margin-top: 38px;
+}
+
+.project-card:nth-child(2) .project-image {
+  aspect-ratio: 1.12;
+}
+
+.project-card:nth-child(3) {
+  margin-top: 76px;
 }
 
 .project-image img {
@@ -832,7 +845,8 @@
 }
 
 .journey-section {
-  background: var(--background);
+  background: var(--surface);
+  color: var(--foreground);
 }
 
 .journey-inner {
@@ -849,6 +863,11 @@
 
 .journey-heading .section-lede {
   max-width: 340px;
+  color: var(--muted-foreground);
+}
+
+.journey-heading .section-eyebrow {
+  color: var(--coral);
 }
 
 .journey-location {
@@ -864,13 +883,13 @@
 .journey-location svg {
   width: 14px;
   height: 14px;
-  color: var(--coral);
+  color: var(--primary);
 }
 
 .timeline {
   position: relative;
   display: grid;
-  gap: 30px;
+  gap: 17px;
 }
 
 .timeline::before {
@@ -879,7 +898,7 @@
   bottom: 15px;
   left: 18px;
   width: 1px;
-  background: color-mix(in oklab, var(--primary) 30%, var(--border));
+  background: color-mix(in oklab, var(--primary) 32%, var(--border));
   content: "";
 }
 
@@ -906,8 +925,11 @@
 }
 
 .timeline-content {
-  border-bottom: 1px solid var(--border);
-  padding: 3px 0 24px;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--coral);
+  border-radius: 4px;
+  background: var(--background);
+  padding: 21px 24px 19px;
 }
 
 .timeline-title-row {
@@ -918,56 +940,46 @@
 }
 
 .timeline-title-row h3 {
-  font-size: 19px;
+  margin-top: 7px;
+  font-size: 21px;
   font-weight: 600;
+  color: var(--foreground);
 }
 
-.timeline-place {
-  margin-top: 4px;
-  color: var(--muted-foreground);
-  font-size: 11px;
+.timeline-context {
+  color: var(--primary);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  line-height: 1.6;
 }
 
 .timeline-dates {
   flex: 0 0 auto;
-  border-radius: 5px;
-  background: var(--surface);
+  border-radius: 4px;
+  background: var(--sky);
   padding: 6px 8px;
-  color: var(--muted-foreground);
-  font-family: var(--font-mono);
-  font-size: 8px;
-}
-
-.timeline-tech {
-  margin-top: 12px;
-  color: var(--primary);
+  color: var(--foreground);
   font-family: var(--font-mono);
   font-size: 9px;
 }
 
-.timeline-points {
-  display: grid;
-  gap: 8px;
-  margin-top: 13px;
-}
-
-.timeline-points li {
-  position: relative;
-  padding-left: 14px;
+.timeline-story {
+  max-width: 650px;
+  margin-top: 12px;
   color: var(--muted-foreground);
-  font-size: 11px;
-  line-height: 1.7;
+  font-size: 12px;
+  line-height: 1.8;
 }
 
-.timeline-points li::before {
-  position: absolute;
-  top: 8px;
-  left: 0;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--coral);
-  content: "";
+.timeline-aside {
+  display: inline-flex;
+  margin-top: 14px;
+  border-radius: 999px;
+  background: var(--mint);
+  padding: 6px 10px;
+  color: var(--foreground);
+  font-family: var(--font-mono);
+  font-size: 9px;
 }
 
 .education-section {
@@ -1241,6 +1253,11 @@
   .project-story {
     min-height: 145px;
   }
+
+  .project-card:nth-child(2),
+  .project-card:nth-child(3) {
+    margin-top: 0;
+  }
 }
 
 @media (max-width: 760px) {
@@ -1399,6 +1416,10 @@
     aspect-ratio: 1.65;
   }
 
+  .project-card:nth-child(2) .project-image {
+    aspect-ratio: 1.65;
+  }
+
   .project-content {
     padding: 20px;
   }
@@ -1432,6 +1453,23 @@
 
   .timeline {
     gap: 22px;
+  }
+
+  .timeline-story {
+    font-size: 12px;
+  }
+
+  .timeline-content {
+    padding: 17px 16px;
+  }
+
+  .timeline-title-row {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .timeline-title-row h3 {
+    font-size: 18px;
   }
 
   .timeline-item {

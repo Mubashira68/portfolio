@@ -140,39 +140,33 @@ const skills = [
 
 const roles = [
   {
+    chapter: "Reliability is built in the details",
     role: "Android Developer",
-    place: "Sybrid · A Lakson Group Company · Karachi",
+    place: "Sybrid · Karachi",
     dates: "Jul 2024 – Present",
-    tech: "Java · Kotlin · Flutter",
-    points: [
-      "Develop and maintain production mobile apps mainly in Java and Kotlin, while building features in Flutter.",
-      "Reproduce edge cases and trace memory leaks and legacy bugs with Firebase Crashlytics and manual thread analysis—cutting crash reports by 95% across core user flows.",
-      "Rebuilt key View-based screens in Jetpack Compose, addressing the UI lag users flagged in feedback.",
-      "Built an offline-first data layer with Room and Coroutines, keeping the app usable and syncing cleanly on weak or dropped connections.",
-      "Added Firebase Authentication and Cloud Messaging for sign-in and re-engagement notifications.",
-      "Own features end to end: requirements, testing, code review, and production release.",
-    ],
+    story:
+      "I joined a team building apps people rely on every day. One stubborn issue taught me how much patient investigation matters: follow the evidence, fix the root cause, then stay with it through release. That work helped reduce crash reports across core journeys by 95%.",
+    aside: "95% fewer crash reports",
     mark: "01",
   },
   {
+    chapter: "Taking an idea all the way to launch",
     role: "Freelance Mobile Developer",
     place: "Part-time",
     dates: "Feb 2026 – Sep 2026",
-    tech: "Flutter · .NET Web API · CI/CD",
-    points: [
-      "Built a cross-platform app solo, from its Flutter interface to a .NET Web API backend and server deployment; took it through pre-launch testing ahead of Google Play submission.",
-      "Set up a Git-triggered CI/CD pipeline to deploy to the production server on every push, removing manual release steps.",
-    ],
+    story:
+      "Working independently meant thinking beyond the screen. I brought a Flutter app and its .NET service through testing and server setup, then made releases less of a scramble by automating deployment ahead of its Google Play submission.",
+    aside: "Flutter · .NET · CI/CD",
     mark: "02",
   },
   {
+    chapter: "Start by listening",
     role: "WordPress Developer",
     place: "ICTNED · Karachi",
     dates: "Jun 2022 – Mar 2023",
-    tech: "WordPress · Client collaboration",
-    points: [
-      "Delivered custom WordPress websites for multiple clients, handling requirements and client communication directly.",
-    ],
+    story:
+      "Building websites for different clients taught me to ask better questions before I start building. Turning real conversations into something useful is still one of my favorite parts of the work.",
+    aside: "Custom websites · Client collaboration",
     mark: "03",
   },
 ];
@@ -350,9 +344,9 @@ function Portfolio() {
       <section id="journey" className="journey-section section-pad">
         <div className="journey-inner">
           <div className="journey-heading reveal">
-            <p className="eyebrow section-eyebrow">The path so far</p>
-            <h2>Learning by<br /><span>making things real.</span></h2>
-            <p className="section-lede">Every role added a new layer: understanding people, building for real conditions, and taking the work all the way to release.</p>
+            <p className="eyebrow section-eyebrow">What the work taught me</p>
+            <h2>How I got<br /><span>here, honestly.</span></h2>
+            <p className="section-lede">A few turning points that shaped how I build, collaborate, and care for the details.</p>
             <div className="journey-location"><MapPin aria-hidden="true" /> Karachi, Pakistan</div>
           </div>
           <div className="timeline">
@@ -361,13 +355,14 @@ function Portfolio() {
                 <div className="timeline-marker"><span>{role.mark}</span></div>
                 <div className="timeline-content">
                   <div className="timeline-title-row">
-                    <div><h3>{role.role}</h3><p className="timeline-place">{role.place}</p></div>
+                    <div>
+                      <p className="timeline-context">{role.role} <span>·</span> {role.place}</p>
+                      <h3>{role.chapter}</h3>
+                    </div>
                     <span className="timeline-dates">{role.dates}</span>
                   </div>
-                  <p className="timeline-tech">{role.tech}</p>
-                  <ul className="timeline-points">
-                    {role.points.map((point) => <li key={point}>{point}</li>)}
-                  </ul>
+                  <p className="timeline-story">{role.story}</p>
+                  <p className="timeline-aside">{role.aside}</p>
                 </div>
               </article>
             ))}
