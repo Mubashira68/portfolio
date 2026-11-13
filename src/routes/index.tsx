@@ -143,36 +143,24 @@ const roles = [
     role: "Android Developer",
     place: "Sybrid · A Lakson Group Company · Karachi",
     dates: "Jul 2024 – Present",
-    tech: "Java · Kotlin · Flutter",
-    points: [
-      "Develop and maintain production mobile apps mainly in Java and Kotlin, while building features in Flutter.",
-      "Reproduce edge cases and trace memory leaks and legacy bugs with Firebase Crashlytics and manual thread analysis—cutting crash reports by 95% across core user flows.",
-      "Rebuilt key View-based screens in Jetpack Compose, addressing the UI lag users flagged in feedback.",
-      "Built an offline-first data layer with Room and Coroutines, keeping the app usable and syncing cleanly on weak or dropped connections.",
-      "Added Firebase Authentication and Cloud Messaging for sign-in and re-engagement notifications.",
-      "Own features end to end: requirements, testing, code review, and production release.",
-    ],
+    story:
+      "At Sybrid, I work across Java, Kotlin, and Flutter, carrying features from the first conversation through testing, review, and release. I’m proudest of the patient debugging: tracing leaks, thread issues, and edge cases helped cut crash reports by 95% across core flows. I’ve also moved lagging screens to Compose and made key journeys work offline with Room and Coroutines, while Firebase supports sign-in and messaging.",
     mark: "01",
   },
   {
     role: "Freelance Mobile Developer",
     place: "Part-time",
     dates: "Feb 2026 – Sep 2026",
-    tech: "Flutter · .NET Web API · CI/CD",
-    points: [
-      "Built a cross-platform app solo, from its Flutter interface to a .NET Web API backend and server deployment; took it through pre-launch testing ahead of Google Play submission.",
-      "Set up a Git-triggered CI/CD pipeline to deploy to the production server on every push, removing manual release steps.",
-    ],
+    story:
+      "Freelancing gave me the chance to own the whole journey: shaping a Flutter app, building its .NET Web API, and getting it ready for Google Play. I also set up a Git-triggered CI/CD pipeline so each push could reach the production server without a manual release routine.",
     mark: "02",
   },
   {
     role: "WordPress Developer",
     place: "ICTNED · Karachi",
     dates: "Jun 2022 – Mar 2023",
-    tech: "WordPress · Client collaboration",
-    points: [
-      "Delivered custom WordPress websites for multiple clients, handling requirements and client communication directly.",
-    ],
+    story:
+      "At ICTNED, I built custom WordPress websites for different clients. Listening closely, translating their needs, and staying in direct conversation taught me that good software starts well before the first line of code.",
     mark: "03",
   },
 ];
@@ -350,9 +338,9 @@ function Portfolio() {
       <section id="journey" className="journey-section section-pad">
         <div className="journey-inner">
           <div className="journey-heading reveal">
-            <p className="eyebrow section-eyebrow">The path so far</p>
-            <h2>Learning by<br /><span>making things real.</span></h2>
-            <p className="section-lede">Every role added a new layer: understanding people, building for real conditions, and taking the work all the way to release.</p>
+            <p className="eyebrow section-eyebrow">A few chapters</p>
+            <h2>The work<br /><span>behind the work.</span></h2>
+            <p className="section-lede">Different teams, different problems—and a clearer sense of the developer I want to be: curious, thoughtful, and someone people can count on.</p>
             <div className="journey-location"><MapPin aria-hidden="true" /> Karachi, Pakistan</div>
           </div>
           <div className="timeline">
@@ -364,10 +352,7 @@ function Portfolio() {
                     <div><h3>{role.role}</h3><p className="timeline-place">{role.place}</p></div>
                     <span className="timeline-dates">{role.dates}</span>
                   </div>
-                  <p className="timeline-tech">{role.tech}</p>
-                  <ul className="timeline-points">
-                    {role.points.map((point) => <li key={point}>{point}</li>)}
-                  </ul>
+                  <p className="timeline-story">{role.story}</p>
                 </div>
               </article>
             ))}
