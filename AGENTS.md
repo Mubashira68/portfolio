@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+The homepage 3D centerpiece is isolated in a lazily loaded React Three Fiber scene so interactive graphics stay out of server rendering.
