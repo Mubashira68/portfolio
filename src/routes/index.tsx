@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect } from "react";
-import heroImg from "@/assets/hero.jpg";
+import { ClientOnly } from "@tanstack/react-router";
+import { lazy, Suspense, useEffect } from "react";
 import petManiaImg from "@/assets/project-petmania.jpg";
 import quizImg from "@/assets/project-quiz.jpg";
 import eyeCareImg from "@/assets/project-eyecare.jpg";
@@ -22,6 +22,9 @@ import {
   Sparkles,
   WifiOff,
 } from "lucide-react";
+import { Button } from "@/components/ui/button";
+
+const InteractivePortfolioScene = lazy(() => import("@/components/portfolio/interactive-portfolio-scene"));
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -247,18 +250,15 @@ function Portfolio() {
           </div>
 
           <div className="hero-visual reveal">
-            <div className="hero-image-wrap">
-              <img src={heroImg} alt="Glowing mobile app screens, a glimpse into Mubashira’s world of app building" fetchPriority="high" />
-            </div>
-            <div className="hero-sticker">
-              <span className="sticker-spark"><Sparkles aria-hidden="true" /></span>
-              <span>Thoughtful<br />by design</span>
-            </div>
+            <ClientOnly fallback={<img className="portfolio-3d-poster" src={eyeCareImg} alt="Eye-care mobile app concept" />}>
+              <Suspense fallback={<img className="portfolio-3d-poster" src={eyeCareImg} alt="Eye-care mobile app concept" />}>
+                <InteractivePortfolioScene />
+              </Suspense>
+            </ClientOnly>
             <div className="impact-note">
               <span className="impact-number">95%</span>
               <span>fewer crash reports<br />across core app flows</span>
             </div>
-            <span className="hero-caption"><span /> A little care goes a long way</span>
           </div>
         </div>
         <div className="hero-bottomline" aria-hidden="true"><span /> Built with curiosity, care & a lot of testing <span /></div>
