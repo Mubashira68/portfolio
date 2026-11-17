@@ -15,12 +15,12 @@ const projects = [
 ] as const;
 
 type AppChoice = 0 | 1 | 2;
-type Palette = { ink: string; primary: string; coral: string; sunshine: string; mint: string };
+type Palette = { ink: string; frame: string; screen: string; primary: string; coral: string; sunshine: string; mint: string };
 
 function readThemeColor(token: string) {
   const probe = document.createElement("span");
   probe.style.color = `var(${token})`;
-  probe.style.position = "absolute";
+  probe.className = "scene-color-probe";
   document.body.append(probe);
   const color = getComputedStyle(probe).color;
   probe.remove();
@@ -28,10 +28,10 @@ function readThemeColor(token: string) {
 }
 
 function PortfolioObject({ activeApp }: { activeApp: AppChoice }) {
-  const phone = useRef<Mesh>(null);
-  const mintCard = useRef<Mesh>(null);
-  const coralCard = useRef<Mesh>(null);
-  const yellowCard = useRef<Mesh>(null);
+  const phone = useRef<Mesh | null>(null);
+  const mintCard = useRef<Mesh | null>(null);
+  const coralCard = useRef<Mesh | null>(null);
+  const yellowCard = useRef<Mesh | null>(null);
   const rotation = useRef(0);
 
   useFrame((state, delta) => {
@@ -55,21 +55,21 @@ function PortfolioObject({ activeApp }: { activeApp: AppChoice }) {
   return (
     <group position={[0, -0.04, 0]}>
       <Torus args={[1.56, 0.008, 8, 100]} rotation={[0.13, 0.12, 0.2]}>
-        <meshBasicMaterial color="#72cbbc" transparent opacity={0.54} />
+        <meshBasicMaterial color={palette.primary} transparent opacity={0.54} />
       </Torus>
       <Torus args={[1.89, 0.007, 8, 100]} rotation={[-0.1, 0.2, -0.32]}>
-        <meshBasicMaterial color="#efa28c" transparent opacity={0.5} />
+        <meshBasicMaterial color={palette.coral} transparent opacity={0.5} />
       </Torus>
 
       <group ref={phone} rotation={[-0.06, -0.12, 0.02]}>
         <RoundedBox args={[1.23, 2.48, 0.18]} radius={0.14} smoothness={5} castShadow receiveShadow>
-          <meshStandardMaterial color="#222934" metalness={0.78} roughness={0.22} />
+          <meshStandardMaterial color={palette.ink} metalness={0.78} roughness={0.22} />
         </RoundedBox>
         <RoundedBox position={[0, 0, 0.1]} args={[1.15, 2.4, 0.09]} radius={0.12} smoothness={5}>
-          <meshStandardMaterial color="#111820" metalness={0.3} roughness={0.2} />
+          <meshStandardMaterial color={palette.frame} metalness={0.3} roughness={0.2} />
         </RoundedBox>
         <RoundedBox position={[0, 0, 0.151]} args={[1.05, 2.18, 0.025]} radius={0.105} smoothness={5}>
-          <meshBasicMaterial color="#eff7f4" />
+          <meshBasicMaterial color={palette.screen} />
         </RoundedBox>
         <Image
           position={[0, -0.005, 0.169]}
@@ -89,22 +89,22 @@ function PortfolioObject({ activeApp }: { activeApp: AppChoice }) {
         </RoundedBox>
         <mesh position={[0, 1.205, 0.13]}>
           <sphereGeometry args={[0.025, 16, 12]} />
-          <meshBasicMaterial color="#26323c" />
+          <meshBasicMaterial color={palette.ink} />
         </mesh>
       </group>
 
-      {[mintCard, coralCard, yellowCard].map((ref, index) => (
+      {([mintCard, coralCard, yellowCard] as const).map((ref, index) => (
         <mesh key={projects[index]?.title} ref={ref} castShadow>
           <boxGeometry args={[0.47, 0.64, 0.055]} />
           <meshStandardMaterial
-            color={index === 0 ? "#9de2cf" : index === 1 ? "#f4b5a0" : "#f2df8e"}
+            color={index === 0 ? palette.mint : index === 1 ? palette.coral : palette.sunshine}
             roughness={0.42}
             metalness={0.05}
           />
         </mesh>
       ))}
 
-      <Sparkles count={24} scale={[4.6, 3.8, 2.4]} size={2.1} speed={0.22} opacity={0.6} color="#7ccdc0" />
+      <Sparkles count={24} scale={[4.6, 3.8, 2.4]} size={2.1} speed={0.22} opacity={0.6} color={palette.primary} />
     </group>
   );
 }
@@ -129,6 +129,8 @@ export default function InteractivePortfolioScene() {
   useEffect(() => {
     setPalette({
       ink: readThemeColor("--foreground"),
+      frame: readThemeColor("--muted-foreground"),
+      screen: readThemeColor("--background"),
       primary: readThemeColor("--primary"),
       coral: readThemeColor("--coral"),
       sunshine: readThemeColor("--sunshine"),
