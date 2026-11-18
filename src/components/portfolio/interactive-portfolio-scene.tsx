@@ -16,7 +16,7 @@ const projects = [
 ] as const;
 
 type AppChoice = 0 | 1 | 2;
-type Palette = { ink: string; frame: string; primary: string; coral: string; sunshine: string; mint: string };
+type Palette = { primary: string; coral: string; sunshine: string; mint: string };
 
 function readThemeColor(token: string) {
   const probe = document.createElement("span");
@@ -40,7 +40,7 @@ function PortfolioObject({ activeApp, palette }: { activeApp: AppChoice; palette
   useEffect(() => {
     if (!phone.current) return;
     const clone = SkeletonUtils.clone(model.scene);
-    clone.scale.set(31.5, 31.5, 31.5);
+    clone.scale.set(15.3, 15.3, 15.3);
     clone.rotation.set(Math.PI / 2, 0, 0);
     phone.current.add(clone);
     return () => {
@@ -68,20 +68,23 @@ function PortfolioObject({ activeApp, palette }: { activeApp: AppChoice; palette
     });
   });
 
+  const imagePanel = (index: number) => (
+    <Image
+      key={projects[index]?.title}
+      ref={screenImages[index]}
+      position={[0, 0, 0.09]}
+      scale={[0.9, 1.86]}
+      url={projects[index]?.image ?? eyeCareImage}
+      toneMapped={false}
+      transparent
+    />
+  );
+
   return (
     <group position={[0, -0.04, 0]}>
-      <group ref={phone} position={[0, 0, 0]} rotation={[0.02, -0.12, 0]} />
-      {screenImages.map((ref, index) => (
-        <Image
-          key={projects[index]?.title}
-          ref={ref}
-          position={[0, 0, 0.192]}
-          scale={[1.02, 2.065]}
-          url={projects[index]?.image ?? eyeCareImage}
-          toneMapped={false}
-          transparent
-        />
-      ))}
+      <group ref={phone} position={[0, 0, 0]} rotation={[0.02, -0.12, 0]}>
+        {projects.map((_, index) => imagePanel(index))}
+      </group>
       <RoundedBox ref={mintCard} args={[0.48, 0.66, 0.07]} radius={0.075} smoothness={4} castShadow>
         <meshStandardMaterial color={palette.mint} roughness={0.4} />
       </RoundedBox>
@@ -115,8 +118,6 @@ export default function InteractivePortfolioScene() {
 
   useEffect(() => {
     setPalette({
-      ink: readThemeColor("--foreground"),
-      frame: readThemeColor("--muted-foreground"),
       primary: readThemeColor("--primary"),
       coral: readThemeColor("--coral"),
       sunshine: readThemeColor("--sunshine"),

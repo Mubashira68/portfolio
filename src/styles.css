@@ -36,6 +36,7 @@
   --color-lilac: var(--lilac);
   --color-peach: var(--peach);
   --color-sky: var(--sky);
+  --color-3d-stage: var(--stage);
   --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
@@ -69,6 +70,7 @@
   --lilac: oklch(0.92 0.065 305);
   --peach: oklch(0.94 0.065 48);
   --sky: oklch(0.92 0.07 230);
+  --stage: oklch(0.965 0.018 164);
   --shadow-soft: 0 18px 48px -28px color-mix(in oklab, var(--foreground) 22%, transparent);
 }
 
@@ -342,6 +344,167 @@
   padding: 18px 22px 36px 8px;
 }
 
+.portfolio-3d {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid color-mix(in oklab, var(--primary) 14%, var(--border));
+  border-radius: 14px;
+  background: linear-gradient(150deg, color-mix(in oklab, var(--mint) 54%, var(--background)), var(--stage) 62%, color-mix(in oklab, var(--peach) 34%, var(--background)));
+  box-shadow: 15px 16px 0 color-mix(in oklab, var(--mint) 70%, var(--background));
+}
+
+.portfolio-3d-stage {
+  position: relative;
+  height: clamp(380px, 40vw, 520px);
+  min-height: 380px;
+  overflow: hidden;
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.portfolio-3d-stage:active {
+  cursor: grabbing;
+}
+
+.portfolio-3d-stage canvas {
+  position: absolute;
+  inset: 0;
+}
+
+.portfolio-3d-poster {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.scene-index {
+  position: absolute;
+  top: 17px;
+  left: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid color-mix(in oklab, var(--foreground) 8%, transparent);
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--background) 80%, transparent);
+  padding: 7px 10px;
+  color: var(--muted-foreground);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  pointer-events: none;
+}
+
+.scene-index span,
+.app-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--primary);
+}
+
+.scene-caption {
+  position: absolute;
+  right: 15px;
+  bottom: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid color-mix(in oklab, var(--foreground) 8%, transparent);
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--background) 82%, transparent);
+  padding: 8px 11px;
+  color: var(--foreground);
+  font-size: 10px;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.scene-caption svg {
+  width: 13px;
+  height: 13px;
+  color: var(--coral);
+}
+
+.portfolio-3d-toolbar {
+  display: flex;
+  min-height: 57px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-top: 1px solid color-mix(in oklab, var(--border) 75%, transparent);
+  background: color-mix(in oklab, var(--background) 87%, transparent);
+  padding: 8px 10px;
+}
+
+.app-switcher {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 2px;
+}
+
+.app-choice {
+  min-height: 36px;
+  gap: 7px;
+  padding-inline: 10px;
+  color: var(--muted-foreground);
+  font-size: 10px;
+  transition: color 180ms ease, background-color 180ms ease;
+}
+
+.app-choice.is-active {
+  background: var(--mint);
+  color: var(--secondary-foreground);
+}
+
+.app-dot-mint {
+  background: var(--primary);
+}
+
+.app-dot-coral {
+  background: var(--coral);
+}
+
+.app-dot-sunshine {
+  background: color-mix(in oklab, var(--sunshine) 70%, var(--coral));
+}
+
+.scene-motion-toggle {
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  color: var(--primary);
+}
+
+.scene-motion-toggle svg {
+  width: 15px;
+  height: 15px;
+}
+
+.scene-touch-hint {
+  margin: 9px 4px 0;
+  color: var(--muted-foreground);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  text-align: center;
+}
+
+.scene-touch-hint span {
+  padding-inline: 5px;
+  color: var(--coral);
+}
+
+.scene-color-probe {
+  position: absolute;
+  visibility: hidden;
+  pointer-events: none;
+}
+
 .hero-image-wrap {
   position: relative;
   overflow: hidden;
@@ -370,6 +533,12 @@
 
 .hero-visual:hover .hero-image-wrap img {
   transform: scale(1.035);
+}
+
+.portfolio-3d-stage canvas:focus-visible,
+.portfolio-3d-toolbar button:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
 }
 
 .hero-sticker {
@@ -1222,6 +1391,11 @@
     padding-right: 10px;
   }
 
+  .portfolio-3d-stage {
+    height: 400px;
+    min-height: 400px;
+  }
+
   .hero-sticker {
     right: -8px;
     width: 98px;
@@ -1330,6 +1504,38 @@
     width: min(410px, 100%);
     margin-inline: auto;
     padding: 16px 11px 32px;
+  }
+
+  .portfolio-3d {
+    border-radius: 10px;
+    box-shadow: 8px 9px 0 color-mix(in oklab, var(--mint) 70%, var(--background));
+  }
+
+  .portfolio-3d-stage {
+    height: clamp(300px, 88vw, 370px);
+    min-height: 300px;
+  }
+
+  .portfolio-3d-toolbar {
+    gap: 4px;
+    padding: 6px;
+  }
+
+  .app-choice {
+    min-height: 34px;
+    gap: 5px;
+    padding-inline: 7px;
+    font-size: 9px;
+  }
+
+  .app-dot {
+    width: 6px;
+    height: 6px;
+  }
+
+  .scene-motion-toggle {
+    width: 34px;
+    height: 34px;
   }
 
   .hero-image-wrap {
