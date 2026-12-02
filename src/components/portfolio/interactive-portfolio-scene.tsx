@@ -25,7 +25,12 @@ function readThemeColor(token: string) {
   document.body.append(probe);
   const color = getComputedStyle(probe).color;
   probe.remove();
-  return color;
+  const context = document.createElement("canvas").getContext("2d");
+  if (!context) return color;
+  context.fillStyle = color;
+  context.fillRect(0, 0, 1, 1);
+  const [red, green, blue] = context.getImageData(0, 0, 1, 1).data;
+  return `rgb(${red} ${green} ${blue})`;
 }
 
 function PortfolioObject({ activeApp, palette }: { activeApp: AppChoice; palette: Palette }) {
@@ -70,8 +75,8 @@ function PortfolioObject({ activeApp, palette }: { activeApp: AppChoice; palette
 
   const imagePanel = (index: number) => (
     <Image
-      key={projects[index]?.title}
-      ref={screenImages[index]}
+      key={projects[index]?.title ?? index}
+      ref={screenImages[index] ?? null}
       position={[0, 0, 0.09]}
       scale={[0.9, 1.86]}
       url={projects[index]?.image ?? eyeCareImage}
