@@ -15,6 +15,8 @@ const projects = [
   { title: "Quiz app", image: quizImage, tint: "sunshine" },
 ] as const;
 
+const smartphoneModelUrl = `${import.meta.env.BASE_URL}models/portfolio-smartphone.glb`;
+
 type AppChoice = 0 | 1 | 2;
 type Palette = { primary: string; coral: string; sunshine: string; mint: string };
 
@@ -34,7 +36,7 @@ function readThemeColor(token: string) {
 }
 
 function PortfolioObject({ activeApp, palette }: { activeApp: AppChoice; palette: Palette }) {
-  const model = useGLTF("/models/portfolio-smartphone.glb");
+  const model = useGLTF(smartphoneModelUrl);
   const phone = useRef<Group | null>(null);
   const mintCard = useRef<Mesh | null>(null);
   const coralCard = useRef<Mesh | null>(null);
@@ -199,4 +201,4 @@ export default function InteractivePortfolioScene() {
   );
 }
 
-useGLTF.preload("/models/portfolio-smartphone.glb");
+useGLTF.preload(smartphoneModelUrl);
