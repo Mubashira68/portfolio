@@ -10,3 +10,5 @@
 <!-- LOVABLE:END -->
 
 The homepage 3D centerpiece is isolated in a lazily loaded React Three Fiber scene so interactive graphics stay out of server rendering.
+
+GitHub Pages publishes the TanStack prerendered public artifact, because Pages does not run the app's server runtime.
